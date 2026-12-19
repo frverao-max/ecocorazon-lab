@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Medicina intensiva{% endblock %}</title>
+<style>
+  :root { color-scheme: dark; font: 16px "Inter", system-ui, sans-serif; background: #101a22; color: #edf4f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header { border-bottom: 1px solid #334b58; }
+  nav, main { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; padding: 1rem 0; }
+  nav form { margin: 0; }
+  .brand { margin-right: auto; font-weight: 700; }
+  main { padding-block: clamp(2rem, 8vw, 5rem); }
+  h1 { font-size: clamp(2rem, 6vw, 3.7rem); letter-spacing: -.04em; line-height: 1.08; margin: 0 0 1.25rem; }
+  h2 { margin-top: 0; }
+  p { line-height: 1.55; }
+  .card { background: #192832; border: 1px solid #334b58; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem); max-width: 34rem; }
+  a { color: #a3ead9; }
+  button, .button { display: inline-block; font: inherit; font-weight: 650; padding: .6rem .9rem; border: 0; border-radius: .45rem; color: #102323; background: #a3ead9; text-decoration: none; cursor: pointer; }
+  input { width: 100%; display: block; margin-top: .35rem; padding: .6rem; font: inherit; background: #101a22; color: inherit; border: 1px solid #617b8a; border-radius: .35rem; }
+  .errorlist, .error { color: #ffb9a9; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>
+<header>
+  <nav aria-label="Navegación principal">
+    <a class="brand" href="{% url 'inicio' %}">Medicina intensiva</a>
+    {% if user.is_authenticated %}
+      <span>{{ user.username }}</span>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
+      <a href="{% url 'cambiar-clave' %}">Cambiar clave</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Salir</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Entrar</a>
+    {% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</html>

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "plax",
+    "name": "Paraesternal · eje largo",
+    "origin": [
+      2.101508617401123,
+      -1.4080278873443604,
+      12.215011596679688
+    ],
+    "target": [
+      2.137526512145996,
+      -0.2642657458782196,
+      2.0662591457366943
+    ],
+    "cross": [
+      -1.5895419120788574,
+      2.3044750690460205,
+      2.193472385406494
+    ],
+    "note": "Corte por ápex, anillo mitral y anillo aórtico de la misma anatomía. TSVI en continuidad con la aorta; VD en campo cercano y AI detrás de la raíz aórtica.",
+    "screen": "aortic_valve",
+    "depth": 22,
+    "through": [
+      0.39257901906967163,
+      -0.5014816522598267,
+      0.10339081287384033
+    ],
+    "marker": [
+      -1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "psax-av",
+    "name": "Paraesternal · corto aórtico",
+    "origin": [
+      0.27689337730407715,
+      0.9935717582702637,
+      13.974727630615234
+    ],
+    "target": [
+      -1.5895419120788574,
+      2.3044750690460205,
+      2.193472385406494
+    ],
+    "cross": [
+      1.2842378616333008,
+      6.396099090576172,
+      2.193472385406494
+    ],
+    "note": "La válvula aórtica ocupa el centro del corte basal. Sigue el tracto de salida derecho hacia la pulmonar.",
+    "depth": 22
+  },
+  {
+    "id": "psax-mv",
+    "name": "Paraesternal · corto mitral",
+    "origin": [
+      -1.4229204292001518,
+      2.002625363390604,
+      13.373235019033324
+    ],
+    "target": [
+      0.6170795699057786,
+      -0.2573746270726531,
+      0.07279274903006436
+    ],
+    "cross": [
+      0.5770795707998483,
+      2.002625363390604,
+      0.267532767837416
+    ],
+    "note": "Identifica las valvas de la mitral en el eje corto. Inclina el haz hacia el ápex para pasar al nivel papilar.",
+    "depth": 22
+  },
+  {
+    "id": "psax-pm",
+    "name": "Paraesternal · corto papilar",
+    "origin": [
+      -2,
+      2,
+      13.28516960144043
+    ],
+    "target": [
+      4.099999904632568,
+      -1,
+      -0.14035049080848694
+    ],
+    "cross": [
+      4.800000190734863,
+      1,
+      0.15010516345500946
+    ],
+    "note": "Busca los músculos papilares dentro de la sección del ventrículo izquierdo y el ventrículo derecho adyacente.",
+    "depth": 22
+  },
+  {
+    "id": "a4c",
+    "name": "Apical · cuatro cámaras",
+    "origin": [
+      10.281190872192383,
+      -3.095834493637085,
+      4.155276775360107
+    ],
+    "target": [
+      -0.7161069512367249,
+      -1.0660814046859741,
+      1.6132862567901611
+    ],
+    "cross": [
+      -1.411851167678833,
+      -1.858168125152588,
+      3.293886661529541
+    ],
+    "through": [
+      7.609542369842529,
+      -2.5957906246185303,
+      3.90191388130188
+    ],
+    "note": "Ápex próximo a la sonda; VD y AD a la izquierda de la pantalla, VI y AI a la derecha. El plano se orienta por ambos anillos AV. La muesca corresponde a la derecha de la pantalla.",
+    "marker": [
+      0,
+      0,
+      -1
+    ],
+    "depth": 22
+  },
+  {
+    "id": "a5c",
+    "name": "Apical · cinco cámaras",
+    "marker": [
+      0,
+      0,
+      -1
+    ],
+    "origin": [
+      10.290793925961143,
+      -2.8984068579867017,
+      4.252302265245595
+    ],
+    "target": [
+      -2.5993395067984046,
+      1.8025240108309655,
+      1.4691908675017449
+    ],
+    "cross": [
+      11.289815725946053,
+      -2.4357180998608836,
+      0.4068017053367936
+    ],
+    "note": "Cinco cámaras: mitral y VI a la derecha de la pantalla; tracto de salida izquierdo en continuidad con la aórtica. Comparte el apoyo apical de cuatro cámaras, con orientación anterior oblicua ajustada a esta malla educativa. La quinta cámara corresponde a la salida aórtica.",
+    "depth": 22
+  },
+  {
+    "id": "sub4",
+    "name": "Subxifoidea · cuatro cámaras",
+    "origin": [
+      -4.5,
+      -9,
+      8.5
+    ],
+    "target": [
+      1.2999999523162842,
+      -0.5,
+      0.17979425191879272
+    ],
+    "cross": [
+      -3.5536999702453613,
+      -9.268021583557129,
+      8.246001243591309
+    ],
+    "note": "Subxifoidea de cuatro cámaras: hígado en campo cercano; VD por delante del VI; AD a la izquierda y AI más profunda. Marca hacia el lado izquierdo del paciente.",
+    "marker": [
+      1,
+      0,
+      0
+    ],
+    "depth": 22
+  },
+  {
+    "id": "sub-ivc",
+    "name": "Subxifoidea · cava inferior",
+    "origin": [
+      -4.599999904632568,
+      -10.448014259338379,
+      10.41713809967041
+    ],
+    "target": [
+      -4.599999904632568,
+      -5,
+      -2.8965859413146973
+    ],
+    "cross": [
+      -4.599999904632568,
+      -9.377134323120117,
+      10.65047550201416
+    ],
+    "marker": [
+      0,
+      1,
+      0
+    ],
+    "note": "Cava inferior en eje longitudinal: hígado en campo cercano y unión con AD hacia el lado de la cabeza. Marca hacia cabeza y a la derecha de la pantalla (convención NYSORA).",
+    "depth": 24
+  }
+]

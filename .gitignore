@@ -1,0 +1,17 @@
+/plataforma/dist/
+/plataforma/Corazon interactivo.html
+__pycache__/
+*.pyc
+*.sqlite3*
+*.log
+*.blend1
+*.blend2
+*.zip
+.venv/
+.env*
+web/staticfiles/
+*.pem
+*.key
+node_modules/
+FOTOS/
+03 - Biblioteca privada de aprendizaje/

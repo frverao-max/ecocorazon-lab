@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Medicina intensiva</h1>
+<article class="card">
+  <h2>EcoCorazón</h2>
+  <p>Explora las ventanas ecográficas moviendo una sonda virtual sobre el modelo anatómico del corazón.</p>
+  <a class="button" href="{% url 'simulador' %}">{% if user.is_authenticated %}Abrir simulador{% else %}Entrar al simulador{% endif %}</a>
+</article>
+{% endblock %}

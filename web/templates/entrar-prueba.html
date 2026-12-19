@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Acceso de prueba · EcoCorazón{% endblock %}
+{% block content %}
+<h1>Acceso de prueba</h1>
+<form class="card" method="post">
+  {% csrf_token %}
+  <h2>EcoCorazón</h2>
+  <p>Escribe <strong>profesor</strong> para abrir el simulador.</p>
+  {% if wrong_name %}<p class="error" role="alert">Escribe profesor, tal como aparece arriba.</p>{% endif %}
+  <p><label for="demo-user">Usuario</label>
+  <input id="demo-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></p>
+  <button type="submit">Abrir simulador</button>
+  <p><small>El portal registra aperturas, tiempo aproximado y funciones utilizadas bajo la cuenta de prueba.</small></p>
+</form>
+{% endblock %}

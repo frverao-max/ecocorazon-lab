@@ -1,0 +1,21 @@
+{
+  "nombre": "EcoCorazón Lab",
+  "version_actual": "08 · Sonda libre mejorada",
+  "url_publica": "https://ecocorazon.pythonanywhere.com/",
+  "plataforma": "plataforma",
+  "backend": "web",
+  "modelos": "Modelos de Blender",
+  "indice": "README.md",
+  "ultima_revision": {
+    "servidor": {
+      "archivos": [
+        "web/urls.py",
+        "web/activity/viewer.py",
+        "web/activity/tests.py"
+      ],
+      "sha256": "31a0723fc7b63733eb915fb6f2c393c2b852a6972b37e93ae2f0d47c669a1a89",
+      "resultado": "OK",
+      "pruebas": 4
+    }
+  }
+}

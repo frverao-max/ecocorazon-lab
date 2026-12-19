@@ -1,0 +1,47 @@
+html.minimal-test{--bg:#141a1e;--card:#1c2529;--line:#38484b;--muted:#b4c1bf;--cyan:#b8d4c5}
+html.minimal-test [hidden]{display:none!important}
+html.minimal-test main{max-width:1800px;padding:14px 18px}
+html.minimal-test main>header{margin-bottom:10px}
+html.minimal-test h1{font-size:21px;font-weight:500;letter-spacing:-.35px}
+html.minimal-test h1 span{font-size:12px;margin-left:8px}
+html.minimal-test main>header>.muted{font-size:12px}
+html.minimal-test .window-bar{gap:10px;margin-bottom:12px}
+html.minimal-test .window-bar>label{font-weight:400}
+html.minimal-test .window-bar>label select{min-width:240px;max-width:400px}
+html.minimal-test .window-bar>span{display:none}
+html.minimal-test .window-bar>button{font-size:12px;min-height:36px}
+html.minimal-test .workspace{display:block}
+html.minimal-test .panels{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px}
+html.minimal-test .panel{border-radius:11px;background:var(--card)}
+html.minimal-test .panel>h2{font-size:13px;font-weight:500;padding:10px 12px}
+html.minimal-test .viewer{height:clamp(300px,49dvh,640px)}
+html.minimal-test .model-navigation{padding:7px 9px;min-height:44px;gap:6px}
+html.minimal-test .model-navigation .spacer{flex:1}
+html.minimal-test .model-navigation button{font-size:12px;min-height:30px}
+html.minimal-test .panel:nth-child(2)>.near-controls{min-height:44px;padding:7px 10px;gap:12px}
+html.minimal-test .overlay{font-size:11px;max-width:calc(100% - 20px);background:#131b1ecb}
+html.minimal-test .selection-status{min-height:0}
+html.minimal-test .panel>.panel-options{border-top:1px solid var(--line)}
+html.minimal-test .panel>.panel-options summary{font-size:12px;padding:9px 0}
+html.minimal-test #note{margin:10px 2px 11px;font-size:12px;line-height:1.5}
+html.minimal-test .test-options{margin:10px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+html.minimal-test .test-options>summary{padding:12px 14px;font-size:13px;color:#d8e5de}
+html.minimal-test .test-options-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;padding:2px 14px 14px;min-width:0}
+html.minimal-test .test-options .adjustment-dock{border:0;border-radius:0;background:transparent}
+html.minimal-test .test-options .adjustment-content{overflow:visible;max-height:none;padding:0;scrollbar-gutter:auto}
+html.minimal-test .test-options h2{font-size:13px;font-weight:500;padding:9px 0;margin:0}
+html.minimal-test .test-view-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:9px 0 12px}
+html.minimal-test .test-view-row label{font-size:12px;font-weight:400}
+html.minimal-test .anatomical-view-control{font-size:12px}
+html.minimal-test .test-options .near-controls{border:0;padding:0;gap:10px}
+html.minimal-test .test-options .panel-options{padding:0;border-block:1px solid var(--line);margin:8px 0}
+html.minimal-test .test-options .orientation{padding:10px 0;margin:10px 0 0}
+html.minimal-test .test-options #window-details,html.minimal-test .test-options #subxiphoid-reference{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0}
+html.minimal-test .test-options #subxiphoid-reference{color:var(--cyan)}
+html.minimal-test .test-axes{display:flex;gap:6px;align-items:center;font-size:12px;margin:10px 0}
+html.minimal-test .probe-controls .help-text{font-size:12px}
+html.minimal-test .tool-section>summary{font-size:13px}
+html.minimal-test footer{margin-top:8px}
+@media(max-width:900px){html.minimal-test .viewer{height:clamp(300px,49dvh,580px)}html.minimal-test .window-bar>label select{max-width:360px}}
+@media(max-width:620px){html.minimal-test main{padding:12px 10px}html.minimal-test .panels{grid-template-columns:1fr;gap:12px}html.minimal-test .viewer{height:330px}html.minimal-test h1 span{display:inline;margin-left:7px}html.minimal-test .window-bar{gap:8px}html.minimal-test .window-bar>label{width:100%;font-size:12px}html.minimal-test .window-bar>label select{flex:1;min-width:0;max-width:100%;font-size:14px}html.minimal-test .window-bar>button{min-height:38px}html.minimal-test .test-options-content{grid-template-columns:1fr;gap:12px}html.minimal-test .test-view-settings{border-bottom:1px solid var(--line);padding-bottom:10px}}
+@media(pointer:coarse){html.minimal-test button,html.minimal-test select{min-height:44px}html.minimal-test select{font-size:16px}html.minimal-test .model-navigation button{min-height:44px}html.minimal-test .test-options>summary{min-height:46px}}

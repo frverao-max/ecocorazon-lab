@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Cambiar clave · Medicina intensiva{% endblock %}
+{% block content %}
+<h1>Cambiar clave</h1>
+<form class="card" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Guardar clave</button>
+</form>
+{% endblock %}

@@ -1,0 +1,73 @@
+{
+  "native_frame": true,
+  "units": "cm",
+  "heart_sha256": "689df039c8bc264ea06a44cd926762976f0666c0ff2dc532d046409b185e6b0c",
+  "vasculature_sha256": "3a9fe60549769f3a27c15a0901a055e7c4fd3a9f4a37f39a77f5047f0166d4c3",
+  "pairs": [
+    {
+      "heart": "VH_M_aortic_valve",
+      "vessel": "VH_M_ascending_aorta",
+      "vertex_gap_cm": 0,
+      "bounds_overlap": true,
+      "heart_vertex": 154,
+      "vessel_vertex": 839
+    },
+    {
+      "heart": "VH_M_pulmonary_valve",
+      "vessel": "VH_M_pulmonary_trunk",
+      "vertex_gap_cm": 0.007689283328505247,
+      "bounds_overlap": true,
+      "heart_vertex": 4467,
+      "vessel_vertex": 441
+    },
+    {
+      "heart": "VH_M_right_cardiac_atrium",
+      "vessel": "VH_M_superior_vena_cava",
+      "vertex_gap_cm": 0.00862697525963276,
+      "bounds_overlap": true,
+      "heart_vertex": 4203,
+      "vessel_vertex": 4359
+    },
+    {
+      "heart": "VH_M_right_cardiac_atrium",
+      "vessel": "VH_M_inferior_vena_cava_a",
+      "vertex_gap_cm": 0.0052049330582947945,
+      "bounds_overlap": true,
+      "heart_vertex": 11102,
+      "vessel_vertex": 2240
+    },
+    {
+      "heart": "VH_M_left_cardiac_atrium",
+      "vessel": "VH_M_pulmonary_vein_L_sup",
+      "vertex_gap_cm": 0.007172049777103281,
+      "bounds_overlap": true,
+      "heart_vertex": 864,
+      "vessel_vertex": 373
+    },
+    {
+      "heart": "VH_M_left_cardiac_atrium",
+      "vessel": "VH_M_pulmonary_vein_L_inf",
+      "vertex_gap_cm": 0.004572575330035403,
+      "bounds_overlap": true,
+      "heart_vertex": 12072,
+      "vessel_vertex": 206
+    },
+    {
+      "heart": "VH_M_left_cardiac_atrium",
+      "vessel": "VH_M_pulmonary_vein_R_sup",
+      "vertex_gap_cm": 0.006441165594224109,
+      "bounds_overlap": true,
+      "heart_vertex": 16194,
+      "vessel_vertex": 550
+    },
+    {
+      "heart": "VH_M_left_cardiac_atrium",
+      "vessel": "VH_M_pulmonary_vein_R_inf",
+      "vertex_gap_cm": 0.006396968154903802,
+      "bounds_overlap": true,
+      "heart_vertex": 1744,
+      "vessel_vertex": 1610
+    }
+  ],
+  "clinical_validation": false
+}

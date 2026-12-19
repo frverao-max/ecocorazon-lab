@@ -1,0 +1,676 @@
+{
+  "revision": "08 · conexiones y orientación",
+  "heartbeat": false,
+  "animation": false,
+  "source": "EcoCorazon V2.3 - corazon modelado.blend",
+  "source_sha256": "cc393e8917141d978269e1f77ec60e3265a556edab79535880e46ca6184017f8",
+  "static_source_frame": 60,
+  "static_blender_frame": 1,
+  "parts": 54,
+  "vertices": 124507,
+  "triangles": 245467,
+  "valve_rings_in_web": true,
+  "same_geometry_web_glb": true,
+  "clinical_validation": false,
+  "glb_sha256": "e36841318379f8223364d995085b2585995a466cbb1cf9412b426403c879eccc",
+  "anatomy": {
+    "revision": "08 · conexiones y orientación",
+    "source_sha256": "dc74b12254aa5bb08e416ddd591c52b62cc079d3f0951b2491cacb26e5a39945",
+    "static_source_frame": 60,
+    "heartbeat": false,
+    "clinical_validation": false,
+    "units": "metres in Blender; centimetres in web data",
+    "repairs": [
+      {
+        "structure": "right_ventricle",
+        "removed_disconnected_vertices": 98
+      },
+      {
+        "structure": "right_ventricle",
+        "closed_boundary_defects": 5
+      },
+      {
+        "structure": "left_ventricle",
+        "removed_numerical_fragments": [
+          {
+            "vertices": 524,
+            "volume_cm3": -0.27672299483399476,
+            "type": "small_enclosed_wall_void"
+          }
+        ]
+      },
+      {
+        "structure": "right_ventricle",
+        "removed_numerical_fragments": [
+          {
+            "vertices": 66,
+            "volume_cm3": 0.0010371912163286844,
+            "type": "numerical_fragment"
+          },
+          {
+            "vertices": 18,
+            "volume_cm3": -1.6579103150112053e-05,
+            "type": "numerical_fragment"
+          },
+          {
+            "vertices": 11,
+            "volume_cm3": -2.599441405441422e-05,
+            "type": "numerical_fragment"
+          },
+          {
+            "vertices": 8,
+            "volume_cm3": -5.348547489398948e-06,
+            "type": "numerical_fragment"
+          },
+          {
+            "vertices": 4,
+            "volume_cm3": -7.733562587181663e-06,
+            "type": "numerical_fragment"
+          }
+        ]
+      },
+      {
+        "structure": "left_cardiac_atrium",
+        "mitral_connection": "native inner/outer ostial loops bridged to actual mitral hinge; pulmonary venous ostia preserved",
+        "native_port_vertices": [
+          94,
+          80
+        ]
+      }
+    ],
+    "registrations": {
+      "aortic_valve": {
+        "old_center_cm": [
+          -1.646924376487732,
+          2.3272311687469482,
+          0.5984060764312744
+        ],
+        "center_cm": [
+          -1.589540719985962,
+          2.3044753074645996,
+          2.1934726238250732
+        ],
+        "axis": [
+          -0.8034077882766724,
+          0.564278781414032,
+          0.19006666541099548
+        ],
+        "radial_scale": 1.1210476609809945,
+        "source": "PCA of actual proximal inner opening after evaluating pose"
+      },
+      "pulmonary_valve": {
+        "old_center_cm": [
+          -0.4545442759990692,
+          3.944582223892212,
+          2.5238852500915527
+        ],
+        "center_cm": [
+          -0.3999313414096832,
+          3.944141387939453,
+          4.373858451843262
+        ],
+        "axis": [
+          -0.12865392863750458,
+          0.5842777490615845,
+          -0.801291286945343
+        ],
+        "radial_scale": 1.0184976369828052,
+        "source": "PCA of actual proximal inner opening after evaluating pose"
+      }
+    },
+    "before": {
+      "left_ventricle": {
+        "vertices": 11198,
+        "faces": 11196,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "components": 1,
+        "euler": 2
+      },
+      "right_ventricle": {
+        "vertices": 19701,
+        "faces": 19629,
+        "boundary_edges": 154,
+        "nonmanifold_edges": 154,
+        "components": 5,
+        "euler": -5
+      },
+      "left_cardiac_atrium": {
+        "vertices": 10731,
+        "faces": 10458,
+        "boundary_edges": 560,
+        "nonmanifold_edges": 560,
+        "components": 2,
+        "euler": -7
+      },
+      "right_cardiac_atrium": {
+        "vertices": 10670,
+        "faces": 10674,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "components": 1,
+        "euler": -4
+      }
+    },
+    "junctions": {
+      "left_ventricle/mitral_valve": {
+        "host": "left_ventricle",
+        "valve": "mitral_valve",
+        "ring_center_cm": [
+          0.39257901906967163,
+          -0.5014816522598267,
+          0.10339081287384033
+        ],
+        "common_cavity_section_cm": [
+          1.6438238620758057,
+          -1.1762775182724,
+          0.837582528591156
+        ],
+        "start_radius_cm": [
+          1.8020594492554665,
+          1.5817037972738035
+        ],
+        "end_median_radius_cm": 2.545596193522215,
+        "centerline_cm": [
+          [
+            0.39257901906967163,
+            -0.5014816522598267,
+            0.10339081287384033
+          ],
+          [
+            0.5020267963409424,
+            -0.5605067014694214,
+            0.16761133074760437
+          ],
+          [
+            0.6112571954727173,
+            -0.619414746761322,
+            0.23170441389083862
+          ],
+          [
+            0.7200532555580139,
+            -0.678088366985321,
+            0.29554253816604614
+          ],
+          [
+            0.8281975984573364,
+            -0.7364106178283691,
+            0.35899826884269714
+          ],
+          [
+            0.9354730248451233,
+            -0.7942641973495483,
+            0.42194420099258423
+          ],
+          [
+            1.0416622161865234,
+            -0.851531982421875,
+            0.48425278067588806
+          ],
+          [
+            1.1465482711791992,
+            -0.9080969095230103,
+            0.5457965731620789
+          ],
+          [
+            1.2499134540557861,
+            -0.9638417363166809,
+            0.6064481139183044
+          ],
+          [
+            1.3515408039093018,
+            -1.0186494588851929,
+            0.6660799384117126
+          ],
+          [
+            1.4512132406234741,
+            -1.0724027156829834,
+            0.7245646119117737
+          ],
+          [
+            1.548713207244873,
+            -1.1249843835830688,
+            0.781774640083313
+          ],
+          [
+            1.6438238620758057,
+            -1.1762775182724,
+            0.837582528591156
+          ]
+        ],
+        "geometry": "inferred local basal cuff, not patient measurement"
+      },
+      "left_ventricle/aortic_valve": {
+        "host": "left_ventricle",
+        "valve": "aortic_valve",
+        "ring_center_cm": [
+          -1.5895419120788574,
+          2.3044750690460205,
+          2.193472385406494
+        ],
+        "common_cavity_section_cm": [
+          1.6438238620758057,
+          -1.1762775182724,
+          0.837582528591156
+        ],
+        "start_radius_cm": [
+          1.3367042498430237,
+          1.1283579751761863
+        ],
+        "end_median_radius_cm": 2.545596193522215,
+        "centerline_cm": [
+          [
+            -1.5895419120788574,
+            2.3044750690460205,
+            2.193472385406494
+          ],
+          [
+            -1.3961634635925293,
+            2.1412415504455566,
+            2.117871046066284
+          ],
+          [
+            -1.1794605255126953,
+            1.9137134552001953,
+            1.9864099025726318
+          ],
+          [
+            -0.9422812461853027,
+            1.6342617273330688,
+            1.813807487487793
+          ],
+          [
+            -0.687473714351654,
+            1.3152562379837036,
+            1.6147816181182861
+          ],
+          [
+            -0.41788601875305176,
+            0.9690670967102051,
+            1.4040518999099731
+          ],
+          [
+            -0.1363665759563446,
+            0.6080653667449951,
+            1.196336269378662
+          ],
+          [
+            0.15423665940761566,
+            0.2446209043264389,
+            1.006353497505188
+          ],
+          [
+            0.45107555389404297,
+            -0.10889584571123123,
+            0.848822295665741
+          ],
+          [
+            0.7513018250465393,
+            -0.44011440873146057,
+            0.7384608387947083
+          ],
+          [
+            1.0520673990249634,
+            -0.7366644144058228,
+            0.6899881362915039
+          ],
+          [
+            1.3505240678787231,
+            -0.9861755967140198,
+            0.7181224226951599
+          ],
+          [
+            1.6438238620758057,
+            -1.1762775182724,
+            0.837582528591156
+          ]
+        ],
+        "geometry": "inferred local basal cuff, not patient measurement"
+      },
+      "right_ventricle/tricuspid_valve": {
+        "host": "right_ventricle",
+        "valve": "tricuspid_valve",
+        "ring_center_cm": [
+          -1.1511250734329224,
+          -1.7659474611282349,
+          3.385005474090576
+        ],
+        "common_cavity_section_cm": [
+          0.3562120795249939,
+          -1.955397367477417,
+          3.887045383453369
+        ],
+        "start_radius_cm": [
+          1.9155187532305717,
+          2.389325153490063
+        ],
+        "end_median_radius_cm": 1.2163003906607628,
+        "centerline_cm": [
+          [
+            -1.1511250734329224,
+            -1.7659474611282349,
+            3.385005474090576
+          ],
+          [
+            -1.0192766189575195,
+            -1.7825188636779785,
+            3.4289193153381348
+          ],
+          [
+            -0.887690007686615,
+            -1.7990572452545166,
+            3.4727466106414795
+          ],
+          [
+            -0.7566266655921936,
+            -1.8155300617218018,
+            3.5163984298706055
+          ],
+          [
+            -0.6263484358787537,
+            -1.8319040536880493,
+            3.5597894191741943
+          ],
+          [
+            -0.49711689352989197,
+            -1.848146677017212,
+            3.6028318405151367
+          ],
+          [
+            -0.3691938817501068,
+            -1.8642246723175049,
+            3.6454386711120605
+          ],
+          [
+            -0.24284103512763977,
+            -1.8801053762435913,
+            3.6875221729278564
+          ],
+          [
+            -0.11831999570131302,
+            -1.8957558870315552,
+            3.7289955615997314
+          ],
+          [
+            0.0041075400076806545,
+            -1.911143183708191,
+            3.7697718143463135
+          ],
+          [
+            0.12417984008789062,
+            -1.9262343645095825,
+            3.8097639083862305
+          ],
+          [
+            0.2416352480649948,
+            -1.940996766090393,
+            3.848883867263794
+          ],
+          [
+            0.3562120795249939,
+            -1.955397367477417,
+            3.887045383453369
+          ]
+        ],
+        "geometry": "inferred local basal cuff, not patient measurement"
+      },
+      "right_ventricle/pulmonary_valve": {
+        "host": "right_ventricle",
+        "valve": "pulmonary_valve",
+        "ring_center_cm": [
+          -0.39993175864219666,
+          3.9441425800323486,
+          4.373861312866211
+        ],
+        "common_cavity_section_cm": [
+          0.3562120795249939,
+          -1.955397367477417,
+          3.887045383453369
+        ],
+        "start_radius_cm": [
+          1.2582523806486279,
+          1.1726025550160557
+        ],
+        "end_median_radius_cm": 1.2163003906607628,
+        "centerline_cm": [
+          [
+            -0.39993175864219666,
+            3.9441425800323486,
+            4.373861312866211
+          ],
+          [
+            -0.3895162343978882,
+            3.7212162017822266,
+            4.506188869476318
+          ],
+          [
+            -0.4083929657936096,
+            3.3377091884613037,
+            4.553340435028076
+          ],
+          [
+            -0.44490528106689453,
+            2.8271377086639404,
+            4.531436920166016
+          ],
+          [
+            -0.4873966872692108,
+            2.2230212688446045,
+            4.456601619720459
+          ],
+          [
+            -0.5242106318473816,
+            1.558876633644104,
+            4.344956398010254
+          ],
+          [
+            -0.54369056224823,
+            0.8682224750518799,
+            4.212624549865723
+          ],
+          [
+            -0.5341798663139343,
+            0.18457677960395813,
+            4.0757269859313965
+          ],
+          [
+            -0.48402202129364014,
+            -0.4585425853729248,
+            3.9503865242004395
+          ],
+          [
+            -0.3815605342388153,
+            -1.0276178121566772,
+            3.8527257442474365
+          ],
+          [
+            -0.21513865888118744,
+            -1.4891306161880493,
+            3.7988674640655518
+          ],
+          [
+            0.026899995282292366,
+            -1.809563159942627,
+            3.8049328327178955
+          ],
+          [
+            0.3562120795249939,
+            -1.955397367477417,
+            3.887045383453369
+          ]
+        ],
+        "geometry": "inferred local basal cuff, not patient measurement"
+      },
+      "right_cardiac_atrium/tricuspid_valve": {
+        "host": "right_cardiac_atrium",
+        "valve": "tricuspid_valve",
+        "ring_center_cm": [
+          -1.1511250734329224,
+          -1.7659474611282349,
+          3.385005474090576
+        ],
+        "common_cavity_section_cm": [
+          -2.6584620475769043,
+          -1.5764974355697632,
+          2.8829658031463623
+        ],
+        "start_radius_cm": [
+          1.9155187532305717,
+          2.389325153490063
+        ],
+        "end_median_radius_cm": 2.425764687359333,
+        "centerline_cm": [
+          [
+            -1.1511250734329224,
+            -1.7659474611282349,
+            3.385005474090576
+          ],
+          [
+            -1.2829735279083252,
+            -1.749375820159912,
+            3.3410918712615967
+          ],
+          [
+            -1.414560079574585,
+            -1.732837438583374,
+            3.297264575958252
+          ],
+          [
+            -1.5456234216690063,
+            -1.7163647413253784,
+            3.2536122798919678
+          ],
+          [
+            -1.6759015321731567,
+            -1.6999906301498413,
+            3.210221529006958
+          ],
+          [
+            -1.8051329851150513,
+            -1.6837481260299683,
+            3.1671788692474365
+          ],
+          [
+            -1.933056116104126,
+            -1.6676701307296753,
+            3.12457275390625
+          ],
+          [
+            -2.0594091415405273,
+            -1.6517894268035889,
+            3.082488775253296
+          ],
+          [
+            -2.1839301586151123,
+            -1.636138916015625,
+            3.041015625
+          ],
+          [
+            -2.3063576221466064,
+            -1.6207516193389893,
+            3.000239133834839
+          ],
+          [
+            -2.4264297485351562,
+            -1.6056604385375977,
+            2.960247278213501
+          ],
+          [
+            -2.5438854694366455,
+            -1.5908979177474976,
+            2.9211270809173584
+          ],
+          [
+            -2.6584620475769043,
+            -1.5764974355697632,
+            2.8829658031463623
+          ]
+        ],
+        "geometry": "inferred local basal cuff, not patient measurement"
+      }
+    },
+    "after": {
+      "left_ventricle": {
+        "vertices": 13396,
+        "faces": 26832,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "components": 1,
+        "euler": -20
+      },
+      "right_ventricle": {
+        "vertices": 23863,
+        "faces": 47774,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "components": 1,
+        "euler": -24
+      },
+      "right_cardiac_atrium": {
+        "vertices": 12576,
+        "faces": 25160,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "components": 1,
+        "euler": -4
+      },
+      "left_cardiac_atrium": {
+        "vertices": 11253,
+        "faces": 11154,
+        "boundary_edges": 386,
+        "nonmanifold_edges": 386,
+        "components": 1,
+        "euler": -7
+      }
+    },
+    "checks": {
+      "result": "OK",
+      "junctions": [
+        {
+          "connection": "left_ventricle/mitral_valve",
+          "centerline_segments_clear": 12,
+          "median_hinge_to_wall_cm": 0.028272406780160964
+        },
+        {
+          "connection": "left_ventricle/aortic_valve",
+          "centerline_segments_clear": 12,
+          "median_hinge_to_wall_cm": 0.032403029035776854
+        },
+        {
+          "connection": "right_ventricle/tricuspid_valve",
+          "centerline_segments_clear": 12,
+          "median_hinge_to_wall_cm": 0.022776260448154062
+        },
+        {
+          "connection": "right_ventricle/pulmonary_valve",
+          "centerline_segments_clear": 12,
+          "median_hinge_to_wall_cm": 0.0453146145446226
+        },
+        {
+          "connection": "right_cardiac_atrium/tricuspid_valve",
+          "centerline_segments_clear": 12,
+          "median_hinge_to_wall_cm": 0.01603145501576364
+        },
+        {
+          "connection": "left_cardiac_atrium/mitral_valve",
+          "native_ostium_bridged": true,
+          "median_hinge_to_wall_cm": 0.01911489962367341
+        }
+      ],
+      "static_single_frame": true,
+      "host_wall_does_not_seal_tested_centerlines": true,
+      "clinical_validation": false
+    }
+  },
+  "anatomical_camera_views": 6,
+  "patient_axes": {
+    "X": "+ izquierda",
+    "Y": "+ cabeza",
+    "Z": "+ anterior"
+  },
+  "limits": [
+    "Geometría docente inferida; sin validación clínica ni hemodinámica.",
+    "La comprobación de trayectos no representa caudal, presiones ni competencia valvular.",
+    "No es una segmentación individual de las imágenes clínicas adjuntas."
+  ]
+}

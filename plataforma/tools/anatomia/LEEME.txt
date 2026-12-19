@@ -1,0 +1,17 @@
+Una fuente activa: Modelos de Blender/10 - Corazon modelado V2.3/.
+No usar automáticamente scripts de 01 - Version original.
+Unidades: Blender en metros; exportación web en centímetros; GLB en metros.
+
+exportar-anatomia.py se ejecuta con Blender:
+  blender -b --python exportar-anatomia.py -- --project RAIZ --model MODELO --output CARPETA_TEMPORAL
+Genera anatomia/vasos/hitos/ventanas y GLB en un destino temporal. Revisar antes de reemplazar los datos y el GLB actuales. La calibración A5C depende de su orientación previa y debe verificarse con revisar-proyecto.cjs.
+
+Para reconstruir estos empalmes desde el modelo anterior:
+1. capturar-estatico.py con Blender: -- MODELO_ANTERIOR SNAPSHOT_TEMPORAL. Evalúa fotograma 60.
+2. actualizar-anatomia.py con Blender: --project RAIZ --snapshot SNAPSHOT --engine-python PYTHON311 --engine-deps RUTAS_NUMPY_MANIFOLD --output MODELO_TEMPORAL.
+3. verificar-uniones.py con Blender: --model MODELO_TEMPORAL --report VERIFICACION.
+4. Exportar, inspeccionar renders/cortes y ejecutar revisar-proyecto.cjs. Nunca publicar si falla una comprobación.
+
+El proceso usa dos instancias de Blender para no reutilizar los controladores/shape keys del modelo previo. Python del motor: instalar requirements.txt en un entorno aislado; no mezclar numpy de Python 3.11 con Python 3.7 de Blender 2.83.
+union-manifold.py valida cada operando y limita explícitamente la limpieza de fragmentos/pequeños vacíos internos. La prueba posterior exige trayectos abiertos y anillos cercanos a sus paredes. No certifica anatomía clínica ni mecánica de fluidos.
+Eliminar snapshots/operandos temporales después de una entrega verificada; no guardarlos como otra anatomía activa.

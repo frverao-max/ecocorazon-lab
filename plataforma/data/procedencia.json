@@ -1,0 +1,1128 @@
+{
+  "base": "Aplicacion 03 - Sonda libre",
+  "heartbeat": false,
+  "geometry_source": "EcoCorazon V2.3 - corazon modelado.blend; static single frame; revision conexiones 2026-12-02",
+  "rescued": [
+    "subxiphoid 4ch",
+    "IVC",
+    "marker/orientation",
+    "hepatic geometry"
+  ],
+  "html_sha256": "dc4173d1e64666d0af9960acf45870c6dc9acfb2f6f150999e03cf4ad07923dd",
+  "application": "08 - Sonda libre mejorada",
+  "view_controls": "Direct horizontal/vertical orbit from gesture start; no virtual sphere; independent pan; probe and sector initially visible",
+  "ui": "Seis vistas del paciente y ejes visibles; conserva giro libre, pan y sonda independiente",
+  "context": "Visor cardíaco original conservado; Tórax en la práctica del transductor con registro conjunto del corazón, costillas/pulmones de SVM y piel inferida.",
+  "sections": "Ocho cortes sobre la misma malla; A5C corregido con mitral, TSVI y aórtica, mismo apoyo apical que A4C (2026-12-16)",
+  "geometry_sha256": "cc393e8917141d978269e1f77ec60e3265a556edab79535880e46ca6184017f8",
+  "anatomical_axes": {
+    "x_positive": "izquierda del paciente",
+    "y_positive": "cabeza",
+    "z_positive": "anterior"
+  },
+  "anatomical_views": 6,
+  "landmarks": "hitos-anatomicos.json",
+  "connections": "Mitral/AI/VI, tricúspide/AD/VD, salida VI/aorta y VD/pulmonar; empalmes inferidos y comprobados geométricamente",
+  "trial_mode": {
+    "url": "https://ecocorazon.pythonanywhere.com/?modo=prueba",
+    "presentation_only": true,
+    "controls_retained": true,
+    "heartbeat": false
+  },
+  "apical_five_chamber": {
+    "date": "2026-12-16",
+    "shared_apical_contact": "a4c",
+    "required_sections": [
+      "mitral_valve",
+      "left_ventricle",
+      "aortic_valve",
+      "ascending_aorta"
+    ],
+    "mesh_changed": false,
+    "educational_geometry": true,
+    "clinical_validation": false
+  },
+  "practice_transducer": {
+    "date": "2026-12-16",
+    "background": "fantoma-frontal.png",
+    "image_type": "Ilustración de fantoma frontal generada y aprobada por el usuario; retirada la sonda dibujada para superponer una malla móvil.",
+    "image_sha256": "78c898873f0e0f6340ba2ca265096e5ea640500edfcfe240bb1ba16d096ee9bb",
+    "probe": "Malla 3D procedural independiente",
+    "modes": [
+      "slide",
+      "rotate",
+      "tilt",
+      "rock",
+      "angle",
+      "press"
+    ],
+    "photo_pan_zoom": true,
+    "heart_geometry_unchanged": true,
+    "heartbeat": false,
+    "clinical_validation": false,
+    "asset_generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "reference": "Fantoma frontal aprobado por el usuario; ilustración generada exec-9359c24e-436c-47aa-ba15-beca3495f3c8.png",
+      "prompt": "Precise edit of this synthetic clinical TRAINING MANNEQUIN illustration for use as a fixed background in an interactive teaching application. Preserve exactly the same frontal mannequin, realistic artificial face, molded hair, transparent chest panel, rib cage, sternum, heart and vessels, upright orientation, subject scale, position and full canvas dimensions/framing. Remove ALL typography, labels, label boxes, dots, leader lines, top title and bottom footer, replacing their surroundings with the existing warm ivory background or correct underlying mannequin surface. Remove the ENTIRE gray ultrasound probe, its cable, blue mark and ALL cyan ultrasound sector graphics. Repair the small area underneath the removed probe with anatomically plausible continuations of the existing transparent chest and rib/heart surfaces; do not introduce new organs or deform the existing anatomy. The resulting image must show ONLY the front-facing clinical mannequin with its transparent rib/heart teaching panel on the same warm ivory background. No solid transducers, no cables, no beam, no text, no numbers, no dots, no circles, no leader lines, no UI. Do not crop or resize the composition or change the pose. This clean image will be placed below a separately rendered real 3D movable transducer, so no transducer may remain baked into the picture."
+    },
+    "keyboard": {
+      "Q": "Slide · Deslizar",
+      "W": "Rotate · Rotación",
+      "E": "Tilt · Inclinación",
+      "R": "Rock · Balanceo",
+      "T": "Angle · Angulación combinada",
+      "Y": "Compression · Compresión / liberar",
+      "U": "Ver barrido: secuencia de Tilt"
+    },
+    "direct_drag_anywhere": true,
+    "hold_key_mouse": true,
+    "continuous_angles": true,
+    "explicit_photo_pan": true,
+    "default_context": "isolated",
+    "sequences": [
+      "sweep"
+    ],
+    "kinematics": "Incremental local-axis normalized quaternions; fixed support except slide and illustrative compression/release.",
+    "pressure_units": "qualitative illustration; no force measurement",
+    "views": [
+      "oblique",
+      "front",
+      "side",
+      "top"
+    ],
+    "references": [
+      {
+        "autor": "Mitchell et al.; American Society of Echocardiography",
+        "titulo": "Comprehensive TTE 2019, Scanning Maneuvers",
+        "url": "https://www.asecho.org/wp-content/uploads/2019/01/2019_Comprehensive-TTE.pdf",
+        "revision": "2026-12-16",
+        "modalidad": "Texto de maniobras y figuras 3–7 observadas en páginas 5–7 del PDF local. No videos del documento.",
+        "decision": "Conservar Tilt/Rock distintos; Angle combinado y Sweep como secuencia, no otro eje."
+      },
+      {
+        "autor": "Alberta Sono",
+        "titulo": "Transducer manipulation",
+        "url": "https://www.albertasono.ca/sonology/transducer-manipulation/",
+        "revision": "2026-12-16",
+        "modalidad": "Texto y comparación ASE/AIUM; intento en navegador de los seis clips, todos no reproducibles. No se atribuye visionado de sus movimientos.",
+        "decision": "Añadir compresión/liberación y explicar Fan/Heel–toe como nombres alternativos según contexto."
+      },
+      {
+        "autor": "End et al.",
+        "titulo": "Language of transducer manipulation 2.0",
+        "url": "https://link.springer.com/article/10.1186/s13089-021-00245-3",
+        "revision": "2026-12-16",
+        "modalidad": "Texto del estudio; no clips originales.",
+        "decision": "La terminología no es uniforme entre colectivos; declarar la convención ASE usada por EcoCorazón."
+      }
+    ],
+    "probe_catalog": "practica-transductor.json#probes",
+    "probe_model_module": "src/modelos-transductor.js",
+    "probe_graphics": "Original generic procedural training meshes, not manufacturer CAD or dimensional replicas.",
+    "face_centred_pivot": true,
+    "optional_grid_default": false,
+    "frequency_sources": [
+      {
+        "autor": "Philips",
+        "url": "https://www.documents.philips.com/assets/20211103/3632f8cfc02949daabe1add50165feef.pdf",
+        "revision": "2026-12-16",
+        "modalidad": "Texto de especificaciones: páginas 24, 26 y 27; no se copiaron fotografías ni geometrías del fabricante."
+      },
+      {
+        "autor": "Philips",
+        "url": "https://www.usa.philips.com/healthcare/product/HC989605412081/s5-1-broadband-sector-array-transducer",
+        "revision": "2026-12-16",
+        "modalidad": "Ficha de S5-1: rango 1–5 MHz."
+      },
+      {
+        "autor": "Philips",
+        "url": "https://www.usa.philips.com/healthcare/product/HC989605412071/undefined",
+        "revision": "2026-12-16",
+        "modalidad": "Ficha de L12-3: rango 3–12 MHz."
+      }
+    ],
+    "synthetic_objects": {
+      "modulo": "plataforma/src/objetos-practica.js",
+      "datos": "plataforma/data/practica-transductor.json → targets",
+      "objetos": [
+        "Vaso: tubo hueco",
+        "Esfera hueca",
+        "Esfera sólida"
+      ],
+      "maximo": 6,
+      "inicio": "Un vaso; otros objetos se añaden con los botones. Se pueden seleccionar, retirar y mover en X/Y/profundidad sin mover la sonda.",
+      "unidades": "cm de un fantoma sintético con dimensiones elegidas para enseñar; no mediciones de un paciente.",
+      "imagen": "Rasteriza el mismo campo triangular que el haz 3D y muestrea el plano de la sonda con su posición/cuaternión actuales. Lumen y esfera hueca oscuros, paredes claras, sólido con interior gris; ruido estable en coordenadas del fantoma.",
+      "escala": "Igual distancia por píxel en horizontal y vertical; el corte transversal circular no debe estirarse al cambiar de perfil.",
+      "interaccion": "El corte cambia con la mano y la colocación de objetos; cámara, zoom, tamaño visible y visibilidad 3D de objetos no cambian la sección. Sin apoyo se muestra su ausencia.",
+      "interfaz": "Pantalla anclada arriba de la barra derecha en escritorio; controles inferiores con desplazamiento propio. En pantalla estrecha el panel pasa debajo del visor.",
+      "limites": "No propagación acústica, dependencia acústica de frecuencia, flujo, Doppler, resolución clínica, sombra ni realce posterior calculados. Es una imagen esquemática del corte, no una ecografía física validada."
+    },
+    "isolated_surface": {
+      "fase": "Taller de capa aislado conservado; se retoma expresamente la fase de usar la sonda sobre la base preparada al pulsar Fijar base y usar transductor.",
+      "modulo": "plataforma/src/superficie-practica.js",
+      "entrada": "https://ecocorazon.pythonanywhere.com/#capa-superficie",
+      "nombre": "Capa de superficie",
+      "geometria": "Plano rectangular 18 × 14 cm, elegido para el taller; cuadrícula uniforme de 2 cm, centro blanco y ejes locales X/Y/Z. No son dimensiones de un paciente.",
+      "interaccion": [
+        "Mover por arrastre o Mayús + arrastre",
+        "Girar libremente 360° sobre el centro; giros X/Y/Z también por controles",
+        "Cambiar tamaño alrededor del centro",
+        "Fijar / Editar superficie",
+        "Restablecer superficie",
+        "Rueda / dos dedos: zoom de cámara, separado del tamaño del plano"
+      ],
+      "aislamiento": "Borrador propio del taller y práctica separados. La base se aplica mediante instantáneas explícitas de capa y cámara; editar el borrador no altera la última base aplicada.",
+      "aprendizaje": "Referencia del mundo distinta de ejes del plano. El indicador depende de la cámara, nunca del giro del objeto. Mantener separado de cabeza/pies y de la anatomía del paciente.",
+      "comprobacion": {
+        "url": "https://ecocorazon.pythonanywhere.com/#capa-superficie",
+        "webgl": true,
+        "errors": [],
+        "directLayerOpen": true,
+        "layerInitiallyFixed": true,
+        "views": [
+          {
+            "view": "xp",
+            "status": "+X · Derecha · Plano de canto"
+          },
+          {
+            "view": "xn",
+            "status": "−X · Izquierda · Plano de canto"
+          },
+          {
+            "view": "yp",
+            "status": "+Y · Posterior · Plano de canto"
+          },
+          {
+            "view": "yn",
+            "status": "−Y · Frontal · Plano de canto"
+          },
+          {
+            "view": "zp",
+            "status": "+Z · Superior · Cara superior del plano (+Z local)"
+          },
+          {
+            "view": "zn",
+            "status": "−Z · Inferior · Cara inferior del plano (−Z local)"
+          }
+        ],
+        "orbitPreservesLayer": true,
+        "panPreservesLayer": true,
+        "cameraWorksWithLayerFixed": true,
+        "preparedBaseSameLayer": true,
+        "preparedBaseSameCamera": true,
+        "probeMovesOnly": true,
+        "probeResetKeepsBase": true,
+        "editBaseRestoresSetup": true,
+        "freeHandles": [
+          {
+            "id": "rotate",
+            "axisIsolated": true
+          },
+          {
+            "id": "tilt",
+            "axisIsolated": true
+          },
+          {
+            "id": "rock",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-0-1",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-1--1",
+            "axisIsolated": true
+          },
+          {
+            "id": "press",
+            "axisIsolated": true
+          }
+        ],
+        "focusedHandle": true,
+        "compression": [
+          {
+            "load": 0.2,
+            "veinHeight": 1,
+            "arteryHeight": 1,
+            "imageHash": 1027871999,
+            "meshHashes": [
+              3820846447,
+              3820846447
+            ]
+          },
+          {
+            "load": 0.55,
+            "veinHeight": 0.21953155097316746,
+            "arteryHeight": 1,
+            "imageHash": 1619832765,
+            "meshHashes": [
+              188903667,
+              3846258641
+            ]
+          },
+          {
+            "load": 1,
+            "veinHeight": 0.07000000000000006,
+            "arteryHeight": 0.8098062685416773,
+            "imageHash": 4210462690,
+            "meshHashes": [
+              481938674,
+              3489922422
+            ]
+          }
+        ],
+        "releaseRestoresImage": true,
+        "releaseRestoresMesh": true,
+        "internalSupportResponse": true,
+        "worldFixed": true,
+        "controls": {
+          "right": 371,
+          "width": 390,
+          "buttons": [
+            {
+              "text": "+X",
+              "visible": true
+            },
+            {
+              "text": "−X",
+              "visible": true
+            },
+            {
+              "text": "+Y",
+              "visible": true
+            },
+            {
+              "text": "−Y",
+              "visible": true
+            },
+            {
+              "text": "+Z",
+              "visible": true
+            },
+            {
+              "text": "−Z",
+              "visible": true
+            }
+          ]
+        },
+        "profile": "Chrome headless aislado; perfil habitual con extensiones no comprobado"
+      },
+      "evidencia": null,
+      "clinicamente_validado": false,
+      "pendiente": "Validación del usuario de este plano. No se desarrolló la aguja en esta fase.",
+      "navegacion": {
+        "modulo": "plataforma/src/navegacion-superficie.js",
+        "referencia": "Cuadrícula y ejes del mundo fijos, independientes del plano editable. Indicador superior derecho con seis extremos rotulados.",
+        "vistas": {
+          "+X": "derecha",
+          "-X": "izquierda",
+          "+Y": "posterior",
+          "-Y": "frontal",
+          "+Z": "superior",
+          "-Z": "inferior"
+        },
+        "orientacion": "Ejes geométricos del mundo, no direcciones anatómicas del paciente. Positivo relleno/cercano y negativo con su signo explícito; resaltado de vista seleccionada.",
+        "controles": "Inicio en Orbitar vista. Botón central: órbita; Mayús+central: pan de cámara. G/R/S o botones: mover/girar/escalar plano. ±X/±Y/±Z o teclado numérico 1/3/7 y Ctrl para opuestos: orientan solo cámara. Encuadrar centra y ajusta zoom sin alterar el plano.",
+        "proyeccion": "Ortográfica; vista de canto reconocida expresamente. No es una réplica completa de Blender.",
+        "verificacion": {
+          "url": "https://ecocorazon.pythonanywhere.com/",
+          "webgl": true,
+          "errors": [],
+          "views": [
+            {
+              "view": "zp",
+              "status": "+Z · Superior · Cara superior del plano (+Z local)"
+            },
+            {
+              "view": "zn",
+              "status": "−Z · Inferior · Cara inferior del plano (−Z local)"
+            },
+            {
+              "view": "xp",
+              "status": "+X · Derecha · Plano de canto"
+            },
+            {
+              "view": "xn",
+              "status": "−X · Izquierda · Plano de canto"
+            },
+            {
+              "view": "yp",
+              "status": "+Y · Posterior · Plano de canto"
+            },
+            {
+              "view": "yn",
+              "status": "−Y · Frontal · Plano de canto"
+            }
+          ],
+          "middleButtonOrbit": true,
+          "shiftMiddlePan": true,
+          "viewChangesPreservePlane": true,
+          "transformPreservesCamera": true,
+          "cameraWorksWhenPlaneFixed": true,
+          "controls": {
+            "right": 371,
+            "width": 390,
+            "buttons": [
+              {
+                "text": "+X",
+                "visible": true
+              },
+              {
+                "text": "−X",
+                "visible": true
+              },
+              {
+                "text": "+Y",
+                "visible": true
+              },
+              {
+                "text": "−Y",
+                "visible": true
+              },
+              {
+                "text": "+Z",
+                "visible": true
+              },
+              {
+                "text": "−Z",
+                "visible": true
+              }
+            ]
+          },
+          "profile": "Chrome headless aislado; extensiones habituales no comprobadas"
+        },
+        "extension_habitual": "No comprobada en este HTML: el control de escritorio no inicia (failed to write kernel assets, os error 3). Se usa Chrome headless aislado; no se cambia ni elimina ninguna extensión.",
+        "fuentes": [
+          {
+            "url": "https://docs.blender.org/manual/en/5.0/editors/3dview/navigate/introduction.html",
+            "modalidad": "Resultados indexados del manual oficial; referencia de gizmo de navegación, junto con cinco capturas aportadas. No video."
+          },
+          {
+            "url": "https://docs.blender.org/manual/en/3.6/editors/3dview/navigate/navigation.html",
+            "modalidad": "Resultados indexados: botón central, Mayús+central y vistas; páginas latest no accesibles con el lector web."
+          }
+        ]
+      },
+      "comprobacion_anterior": {
+        "url": "https://ecocorazon.pythonanywhere.com/",
+        "webgl": true,
+        "renderer": "WebKit WebGL",
+        "errors": [],
+        "defaultGrid": true,
+        "isolatedSurface": true,
+        "freeRotation": true,
+        "move": true,
+        "scale": true,
+        "lock": true,
+        "separateFromProbePractice": true,
+        "ui": {
+          "screen": false,
+          "marker": false,
+          "handControls": false,
+          "surfaceControls": true,
+          "probeSelector": false
+        },
+        "chromeProfile": "isolated; habitual extensions not assessed",
+        "imageSize": [
+          1440,
+          1050
+        ],
+        "viewports": [
+          [
+            1440,
+            1050
+          ],
+          [
+            800,
+            1050
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "touchLayout": {
+          "buttonWidth": 72,
+          "buttonHeight": 44,
+          "viewportWidth": 390,
+          "stageRight": 379,
+          "stageWidth": 368
+        },
+        "touchDeviceTested": false
+      },
+      "apertura": "Entrada directa fijada, cámara en Orbitar vista. La raíz habitual mantiene la versión 08 completa.",
+      "prueba_reproducible": "plataforma/tools/revisar-capa-superficie.cjs",
+      "base_preparada": {
+        "nombre": "Base preparada: capa y vista fijadas",
+        "familia": "Módulo de navegación y manipulación 3D",
+        "preparar": "Acomodar capa y cámara en Capa superficie; pulsar Fijar base y usar transductor.",
+        "fijar": "Se clonan la transformación de la capa y la cámara, incluida su proyección. Solo sonda utiliza esa misma referencia; no vuelve al plano ni al encuadre inicial.",
+        "practicar": "Las maniobras de la mano conservan la transformación de la capa y de la cámara. Con realismo desactivado, la base preparada permanece rígida. Activar realismo permite deformación local de la piel y vasos, sin girar ni desplazar esa base. Restablecer sonda restablece también la carga.",
+        "editar": "Editar base vuelve al mismo taller y encuadre. Los cambios del borrador solo sustituyen la base de práctica al pulsar otra vez Fijar base y usar transductor.",
+        "persistencia": "Instantánea en memoria durante la sesión actual; no se guarda la disposición personal al recargar la página.",
+        "aislamiento": "El módulo de capa y el de navegación siguen separados; el coordinador de práctica aplica copias explícitas y no comparte estado mutable.",
+        "archivos": [
+          "plataforma/src/superficie-practica.js",
+          "plataforma/src/navegacion-superficie.js",
+          "plataforma/src/practica-transductor.js",
+          "plataforma/src/practica-transductor.css",
+          "plataforma/src/index.template.html"
+        ],
+        "regresion": "plataforma/tools/verificar-app.cjs: identidad de matriz de capa y cámara/proyección, presión sin deformar la base, restablecer mano, retorno desde fantoma y edición explícita.",
+        "prueba_webgl": "plataforma/tools/revisar-capa-superficie.cjs",
+        "evidencia": null
+      }
+    },
+    "last_visual_check": {
+      "fecha": "2026-12-16",
+      "browser": "Chrome headless aislado; WebGL real",
+      "public_url": "https://ecocorazon.pythonanywhere.com/#solo-sonda",
+      "tests": {
+        "url": "https://ecocorazon.pythonanywhere.com/#solo-sonda",
+        "webgl": true,
+        "errors": [],
+        "soloSondaEntry": true,
+        "twoVessels": true,
+        "linearProbe": true,
+        "realism": true,
+        "expandedLiveScreen": true,
+        "compressionByMouse": true,
+        "reversibleImage": true,
+        "fixedBase": true,
+        "initialLoad": 0,
+        "mode": "press",
+        "profile": "Chrome headless aislado; perfil habitual con extensiones no comprobado"
+      },
+      "habitual_extensions": "No comprobadas; control no disponible, no se cambiaron extensiones"
+    },
+    "navigation": {
+      "modulo": "plataforma/src/navegacion-superficie.js",
+      "referencia": "Cuadrícula y ejes del mundo fijos, independientes del plano editable. Indicador superior derecho con seis extremos rotulados.",
+      "vistas": {
+        "+X": "derecha",
+        "-X": "izquierda",
+        "+Y": "posterior",
+        "-Y": "frontal",
+        "+Z": "superior",
+        "-Z": "inferior"
+      },
+      "orientacion": "Ejes geométricos del mundo, no direcciones anatómicas del paciente. Positivo relleno/cercano y negativo con su signo explícito; resaltado de vista seleccionada.",
+      "controles": "Inicio en Orbitar vista. Botón central: órbita; Mayús+central: pan de cámara. G/R/S o botones: mover/girar/escalar plano. ±X/±Y/±Z o teclado numérico 1/3/7 y Ctrl para opuestos: orientan solo cámara. Encuadrar centra y ajusta zoom sin alterar el plano.",
+      "proyeccion": "Ortográfica; vista de canto reconocida expresamente. No es una réplica completa de Blender.",
+      "verificacion": {
+        "url": "https://ecocorazon.pythonanywhere.com/",
+        "webgl": true,
+        "errors": [],
+        "views": [
+          {
+            "view": "zp",
+            "status": "+Z · Superior · Cara superior del plano (+Z local)"
+          },
+          {
+            "view": "zn",
+            "status": "−Z · Inferior · Cara inferior del plano (−Z local)"
+          },
+          {
+            "view": "xp",
+            "status": "+X · Derecha · Plano de canto"
+          },
+          {
+            "view": "xn",
+            "status": "−X · Izquierda · Plano de canto"
+          },
+          {
+            "view": "yp",
+            "status": "+Y · Posterior · Plano de canto"
+          },
+          {
+            "view": "yn",
+            "status": "−Y · Frontal · Plano de canto"
+          }
+        ],
+        "middleButtonOrbit": true,
+        "shiftMiddlePan": true,
+        "viewChangesPreservePlane": true,
+        "transformPreservesCamera": true,
+        "cameraWorksWhenPlaneFixed": true,
+        "controls": {
+          "right": 371,
+          "width": 390,
+          "buttons": [
+            {
+              "text": "+X",
+              "visible": true
+            },
+            {
+              "text": "−X",
+              "visible": true
+            },
+            {
+              "text": "+Y",
+              "visible": true
+            },
+            {
+              "text": "−Y",
+              "visible": true
+            },
+            {
+              "text": "+Z",
+              "visible": true
+            },
+            {
+              "text": "−Z",
+              "visible": true
+            }
+          ]
+        },
+        "profile": "Chrome headless aislado; extensiones habituales no comprobadas"
+      },
+      "extension_habitual": "No comprobada en este HTML: el control de escritorio no inicia (failed to write kernel assets, os error 3). Se usa Chrome headless aislado; no se cambia ni elimina ninguna extensión.",
+      "fuentes": [
+        {
+          "url": "https://docs.blender.org/manual/en/5.0/editors/3dview/navigate/introduction.html",
+          "modalidad": "Resultados indexados del manual oficial; referencia de gizmo de navegación, junto con cinco capturas aportadas. No video."
+        },
+        {
+          "url": "https://docs.blender.org/manual/en/3.6/editors/3dview/navigate/navigation.html",
+          "modalidad": "Resultados indexados: botón central, Mayús+central y vistas; páginas latest no accesibles con el lector web."
+        }
+      ]
+    },
+    "base_preparada": {
+      "nombre": "Base preparada: capa y vista fijadas",
+      "familia": "Módulo de navegación y manipulación 3D",
+      "preparar": "Acomodar capa y cámara en Capa superficie; pulsar Fijar base y usar transductor.",
+      "fijar": "Se clonan la transformación de la capa y la cámara, incluida su proyección. Solo sonda utiliza esa misma referencia; no vuelve al plano ni al encuadre inicial.",
+      "practicar": "Las maniobras de la mano conservan la transformación de la capa y de la cámara. Con realismo desactivado, la base preparada permanece rígida. Activar realismo permite deformación local de la piel y vasos, sin girar ni desplazar esa base. Restablecer sonda restablece también la carga.",
+      "editar": "Editar base vuelve al mismo taller y encuadre. Los cambios del borrador solo sustituyen la base de práctica al pulsar otra vez Fijar base y usar transductor.",
+      "persistencia": "Instantánea en memoria durante la sesión actual; no se guarda la disposición personal al recargar la página.",
+      "aislamiento": "El módulo de capa y el de navegación siguen separados; el coordinador de práctica aplica copias explícitas y no comparte estado mutable.",
+      "archivos": [
+        "plataforma/src/superficie-practica.js",
+        "plataforma/src/navegacion-superficie.js",
+        "plataforma/src/practica-transductor.js",
+        "plataforma/src/practica-transductor.css",
+        "plataforma/src/index.template.html"
+      ],
+      "regresion": "plataforma/tools/verificar-app.cjs: identidad de matriz de capa y cámara/proyección, presión sin deformar la base, restablecer mano, retorno desde fantoma y edición explícita.",
+      "prueba_webgl": "plataforma/tools/revisar-capa-superficie.cjs",
+      "evidencia": null
+    },
+    "tab_order": [
+      "Práctica del transductor",
+      "Modelo 3D"
+    ],
+    "free_handles_and_compression": {
+      "fecha": "2026-12-16",
+      "peticion": "T movilidad libre; resaltar el control seleccionado y atenuar los demás. Opción de realismo con compresión distinta de vena y arteria según soporte interno.",
+      "T": "Free · Movimiento libre; se conserva el identificador angle para no romper accesos. No se presenta Free como maniobra ASE adicional.",
+      "guias": "T reúne cuatro flechas Slide, tres arcos de giro/inclinación/balanceo y una flecha de presión. Selección por proximidad en pantalla, color intenso y trazo más grueso; otros controles a opacidad 0.12. Rotar/inclinar mantiene apoyo. Slide modifica solo el eje elegido sobre la superficie; presión no desliza. Esc libera selección. Fondo libre combina Tilt y Rock.",
+      "realismo": "Opción desactivada inicialmente. Deformación reversible de la piel y de cada vaso bajo la huella de contacto; base rígida y cámara conservan sus matrices. El corte lateral invierte la misma función que deforma la malla 3D.",
+      "vasos": "Vena y arteria son perfiles del mismo identificador vessel. Pared y soporte interno arteriales oponen mayor resistencia; presión interna relativa editable. Añadir par comparativo conserva los otros objetos. Colores 3D identifican piezas, no representan Doppler.",
+      "parametros": "plataforma/data/practica-transductor.json → targets.compression. Carga y soporte interno adimensionales; dimensiones y curvas elegidas para enseñar, no obtenidas de un paciente ni calibradas en mmHg.",
+      "mecanismo": "Campo gaussiano local con atenuación en profundidad; aplanamiento transversal, expansión lateral limitada y pequeño desplazamiento central. La ley suavizada de respuesta combina soporte interno y resistencia de pared. Una transformación afín transversal variable a lo largo del vaso tiene inversa analítica compartida por el corte.",
+      "limites": "Modelo cualitativo. No resuelve tensiones reales, flujo de sangre, trombosis, pulsaciones ni ultrasonido. No conserva volumen de la luz ni calcula presión, fuerza o mediciones clínicas. Vasos alineados con la normal de la superficie no tienen respuesta axial implementada. No validado clínicamente. Rendimiento con seis vasos y dispositivo táctil físico pendiente.",
+      "archivos": [
+        "plataforma/src/controles-transductor.js",
+        "plataforma/src/compresion-practica.js",
+        "plataforma/src/practica-transductor.js",
+        "plataforma/src/objetos-practica.js",
+        "plataforma/src/superficie-practica.js",
+        "plataforma/data/practica-transductor.json"
+      ],
+      "fuentes": [
+        {
+          "autor": "Vegas et al.; American Society of Echocardiography",
+          "titulo": "Guidelines for Performing Ultrasound-Guided Vascular Cannulation, 2025",
+          "url": "https://www.asecho.org/wp-content/uploads/2025/02/PIIS0894731724006321_VascCann_Feb25.pdf",
+          "modalidad": "Texto de sección 3.3 y pie de figura 4; no visionado del Video 2.",
+          "decision": "Diferenciar compresibilidad por pared y soporte intraluminal; no añadir pulso a la versión estática."
+        },
+        {
+          "autor": "AIUM",
+          "titulo": "Practice Parameter for Ultrasound to Guide Vascular Access Procedures, 2019",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jum.14954",
+          "modalidad": "Pasaje textual indexado de Differentiating Arteries and Veins; no observación de video.",
+          "decision": "Evitar una arteria absolutamente incompresible. La respuesta en el rango docente resiste más, pero permite deformación."
+        },
+        {
+          "autor": "ACEP Sonoguide",
+          "titulo": "Vascular Access",
+          "url": "https://www.acep.org/sonoguide/procedures/vascular-access",
+          "modalidad": "Texto institucional; no reproducción de clips.",
+          "decision": "Compresión como maniobra reconocible para aprender la diferencia; sin inferir diagnóstico de este fantoma."
+        }
+      ],
+      "verificacion": "Integración, datos retenidos ante JSON interceptado y prueba Chrome/WebGL real en local y publicación. Guías seleccionadas con ratón real por CDP, ejes separados y pivote conservado; respuesta incremental, misma malla/corte, liberación exacta y soporte interno mayor resiste más.",
+      "prueba_webgl": {
+        "url": "https://ecocorazon.pythonanywhere.com/#capa-superficie",
+        "webgl": true,
+        "errors": [],
+        "directLayerOpen": true,
+        "layerInitiallyFixed": true,
+        "views": [
+          {
+            "view": "xp",
+            "status": "+X · Derecha · Plano de canto"
+          },
+          {
+            "view": "xn",
+            "status": "−X · Izquierda · Plano de canto"
+          },
+          {
+            "view": "yp",
+            "status": "+Y · Posterior · Plano de canto"
+          },
+          {
+            "view": "yn",
+            "status": "−Y · Frontal · Plano de canto"
+          },
+          {
+            "view": "zp",
+            "status": "+Z · Superior · Cara superior del plano (+Z local)"
+          },
+          {
+            "view": "zn",
+            "status": "−Z · Inferior · Cara inferior del plano (−Z local)"
+          }
+        ],
+        "orbitPreservesLayer": true,
+        "panPreservesLayer": true,
+        "cameraWorksWithLayerFixed": true,
+        "preparedBaseSameLayer": true,
+        "preparedBaseSameCamera": true,
+        "probeMovesOnly": true,
+        "probeResetKeepsBase": true,
+        "editBaseRestoresSetup": true,
+        "freeHandles": [
+          {
+            "id": "rotate",
+            "axisIsolated": true
+          },
+          {
+            "id": "tilt",
+            "axisIsolated": true
+          },
+          {
+            "id": "rock",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-0-1",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-1--1",
+            "axisIsolated": true
+          },
+          {
+            "id": "press",
+            "axisIsolated": true
+          }
+        ],
+        "structureLayer": true,
+        "liveFloatingScreen": true,
+        "resizableScreen": true,
+        "focusedHandle": true,
+        "compression": [
+          {
+            "load": 0.2,
+            "veinHeight": 1,
+            "arteryHeight": 1,
+            "imageHash": 302630377,
+            "meshHashes": [
+              610899705,
+              3561321529
+            ]
+          },
+          {
+            "load": 0.55,
+            "veinHeight": 0.21953155097316746,
+            "arteryHeight": 1,
+            "imageHash": 1368105677,
+            "meshHashes": [
+              2576055567,
+              1633035469
+            ]
+          },
+          {
+            "load": 1,
+            "veinHeight": 0.07000000000000006,
+            "arteryHeight": 0.8098062685416773,
+            "imageHash": 1564804742,
+            "meshHashes": [
+              3322236773,
+              4228743540
+            ]
+          }
+        ],
+        "releaseRestoresImage": true,
+        "releaseRestoresMesh": true,
+        "internalSupportResponse": true,
+        "worldFixed": true,
+        "controls": {
+          "right": 371,
+          "width": 390,
+          "buttons": [
+            {
+              "text": "+X",
+              "visible": true
+            },
+            {
+              "text": "−X",
+              "visible": true
+            },
+            {
+              "text": "+Y",
+              "visible": true
+            },
+            {
+              "text": "−Y",
+              "visible": true
+            },
+            {
+              "text": "+Z",
+              "visible": true
+            },
+            {
+              "text": "−Z",
+              "visible": true
+            }
+          ]
+        },
+        "profile": "Chrome headless aislado; perfil habitual con extensiones no comprobado"
+      },
+      "perfil_habitual": "No comprobado en este HTML. Chrome temporal independiente; no se leyeron ni modificaron extensiones habituales.",
+      "evidencias": [
+        "Revision - Guia seleccionada.png",
+        "Revision - T libre.png",
+        "Revision - Compresion libre.png",
+        "Revision - Compresion aplicada.png"
+      ],
+      "pared_geometrica": "Grosor de pared elegido para el fantoma: vena 0.08 × radio, arteria 0.20 × radio; no medida clínica. Malla con luz interior y extremos anulares; el corte usa el mismo grosor y la deformación compartida."
+    },
+    "structure_layer_3": {
+      "fecha": "2026-12-16",
+      "nombre": "3 · Capa de estructuras",
+      "objetos": [
+        "Vena",
+        "Arteria",
+        "Esfera hueca",
+        "Esfera sólida"
+      ],
+      "edicion": "Elegir objeto, posición/profundidad, giro y tamaño individuales; vínculo opcional con superficie que conserva la pose mundial al cambiarlo. Añadir/retirar independientes de la sonda. Nombres en 3D y corte, con ayuda contextual.",
+      "vasos": "Dos perfiles del ID vessel: pared geométrica elegida más fina en vena, más gruesa en arteria; compresión cualitativa y soporte relativo conservados. No réplicas anatómicas ni dimensiones clínicas.",
+      "pantalla": "Panel lateral de 410 px y 450 px en escritorio amplio; mayor altura. Ampliar reubica el mismo canvas en una ventana flotante no modal, movible por cabecera y redimensionable por esquina; la sonda y la imagen continúan funcionando. Restaurar devuelve el mismo canvas. Se conserva escala geométrica de adquisición y relación visual de aspecto.",
+      "modulos": [
+        "plataforma/src/objetos-practica.js",
+        "plataforma/src/pantalla-practica.js",
+        "plataforma/src/practica-transductor.js",
+        "plataforma/src/index.template.html",
+        "plataforma/src/practica-transductor.css"
+      ],
+      "verificacion": "Integración y prueba real Chrome/WebGL, local y publicación. Cuatro objetos, nombres 3D y corte. Ampliar sin cambiar adquisición; inclinar sonda modifica el corte durante la ampliación; arrastre y redimensionado reales de la ventana; restauración sin cambiar imagen/cámara. Sin errores.",
+      "limite": "La ampliación aumenta el espacio de visualización, no la resolución acústica ni la validez clínica. Perfil habitual con extensiones y dispositivo táctil físico no comprobados.",
+      "prueba_webgl": {
+        "url": "https://ecocorazon.pythonanywhere.com/#capa-superficie",
+        "webgl": true,
+        "errors": [],
+        "directLayerOpen": true,
+        "layerInitiallyFixed": true,
+        "views": [
+          {
+            "view": "xp",
+            "status": "+X · Derecha · Plano de canto"
+          },
+          {
+            "view": "xn",
+            "status": "−X · Izquierda · Plano de canto"
+          },
+          {
+            "view": "yp",
+            "status": "+Y · Posterior · Plano de canto"
+          },
+          {
+            "view": "yn",
+            "status": "−Y · Frontal · Plano de canto"
+          },
+          {
+            "view": "zp",
+            "status": "+Z · Superior · Cara superior del plano (+Z local)"
+          },
+          {
+            "view": "zn",
+            "status": "−Z · Inferior · Cara inferior del plano (−Z local)"
+          }
+        ],
+        "orbitPreservesLayer": true,
+        "panPreservesLayer": true,
+        "cameraWorksWithLayerFixed": true,
+        "preparedBaseSameLayer": true,
+        "preparedBaseSameCamera": true,
+        "probeMovesOnly": true,
+        "probeResetKeepsBase": true,
+        "editBaseRestoresSetup": true,
+        "freeHandles": [
+          {
+            "id": "rotate",
+            "axisIsolated": true
+          },
+          {
+            "id": "tilt",
+            "axisIsolated": true
+          },
+          {
+            "id": "rock",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-0-1",
+            "axisIsolated": true
+          },
+          {
+            "id": "slide-1--1",
+            "axisIsolated": true
+          },
+          {
+            "id": "press",
+            "axisIsolated": true
+          }
+        ],
+        "structureLayer": true,
+        "liveFloatingScreen": true,
+        "resizableScreen": true,
+        "focusedHandle": true,
+        "compression": [
+          {
+            "load": 0.2,
+            "veinHeight": 1,
+            "arteryHeight": 1,
+            "imageHash": 302630377,
+            "meshHashes": [
+              610899705,
+              3561321529
+            ]
+          },
+          {
+            "load": 0.55,
+            "veinHeight": 0.21953155097316746,
+            "arteryHeight": 1,
+            "imageHash": 1368105677,
+            "meshHashes": [
+              2576055567,
+              1633035469
+            ]
+          },
+          {
+            "load": 1,
+            "veinHeight": 0.07000000000000006,
+            "arteryHeight": 0.8098062685416773,
+            "imageHash": 1564804742,
+            "meshHashes": [
+              3322236773,
+              4228743540
+            ]
+          }
+        ],
+        "releaseRestoresImage": true,
+        "releaseRestoresMesh": true,
+        "internalSupportResponse": true,
+        "worldFixed": true,
+        "controls": {
+          "right": 371,
+          "width": 390,
+          "buttons": [
+            {
+              "text": "+X",
+              "visible": true
+            },
+            {
+              "text": "−X",
+              "visible": true
+            },
+            {
+              "text": "+Y",
+              "visible": true
+            },
+            {
+              "text": "−Y",
+              "visible": true
+            },
+            {
+              "text": "+Z",
+              "visible": true
+            },
+            {
+              "text": "−Z",
+              "visible": true
+            }
+          ]
+        },
+        "profile": "Chrome headless aislado; perfil habitual con extensiones no comprobado"
+      },
+      "evidencias": [
+        "Revision - Capa 3 estructuras.png",
+        "Revision - Pantalla ampliada.png"
+      ]
+    },
+    "direct_solo_sonda_entry": {
+      "fecha": "2026-12-16",
+      "url": "https://ecocorazon.pythonanywhere.com/#solo-sonda",
+      "peticion": "Abrir Solo sonda para comprimir vena/arteria con la pantalla ampliada.",
+      "configuracion": "Escena transitoria preparada con vena/arteria, sonda lineal, Realismo activo, Y Compresión seleccionado, pantalla flotante ampliada y carga cero. Conserva la base/cámara preparada si existe; la raíz habitual y #capa-superficie mantienen sus comportamientos.",
+      "alcance": "El acceso explícito sustituye los objetos de la sesión por el par comparativo. No cambia geometría cardíaca, ventanas ni latidos. No persiste disposiciones personales entre recargas.",
+      "verificacion": {
+        "url": "https://ecocorazon.pythonanywhere.com/#solo-sonda",
+        "webgl": true,
+        "errors": [],
+        "soloSondaEntry": true,
+        "twoVessels": true,
+        "linearProbe": true,
+        "realism": true,
+        "expandedLiveScreen": true,
+        "compressionByMouse": true,
+        "reversibleImage": true,
+        "fixedBase": true,
+        "initialLoad": 0,
+        "mode": "press",
+        "profile": "Chrome headless aislado; perfil habitual con extensiones no comprobado"
+      },
+      "apertura_codex": "Encolada por open_in_codex; no se atribuye observación de su contenido.",
+      "apertura_chrome": "Start-Process --new-window completado para la URL preparada. Control visual del perfil habitual no disponible.",
+      "control_no_disponible": "cua_repl y node_repl fallan con failed to write kernel assets: El sistema no puede encontrar la ruta especificada (os error 3). No se modificaron extensiones.",
+      "evidencias": [
+        "Revision - Solo sonda preparada.png",
+        "Revision - Solo sonda comprimida.png"
+      ]
+    },
+    "clarity": {
+      "fecha": "2026-12-17",
+      "html_sha256": "6c6c6ab80e980dfa566922e618cf7c467d6d0caa51397cb1044e1bbb2579ceee",
+      "version": "08",
+      "latidos": false,
+      "estado": "Guardado, publicado y comprobado sin sesión; WebGL real e inspección del navegador integrado",
+      "grafica": "Cinco cabezales con material toon y bordes negros compartiendo geometría. Corazón más oscuro, contornos definidos; no se cambian mallas originales ni postura cardíaca.",
+      "tamano_visible": {
+        "inicial": 1.6,
+        "minimo": 0.6,
+        "maximo": 3.2,
+        "control": "Barra visible en herramientas; conserva centro de apoyo, adquisición, capa y cámara."
+      },
+      "senales": "Eliminado del HTML y del posicionamiento de orientación. La marca física coloreada se conserva; activar Señales 3D no recrea el recuadro. Las demás señales siguen siendo opcionales; las guías de movimiento son independientes y activas al inicio.",
+      "pantalla": "Mismo canvas en directo; icono alterna compacta/amplia, sin cambiar imagen o adquisición. En ventana estrecha comienza compacta para liberar la sonda.",
+      "ayudas": "Mecanismo compartido para controles, perfiles/MHz, piezas 3D, estructuras cardíacas y contornos del monitor. Cursor y foco de teclado; permanencia proporcional al texto de 4.5 a 12 s y desvanecimiento de 900 ms. Clic/arrastre/tecleo las retiran de inmediato. Ayudas y Escape conservados.",
+      "modulo_presentacion": "plataforma/src/aspecto-modelos.js",
+      "webgl_publico": {
+        "resultado": "OK",
+        "controles": {
+          "indicator_mirrors_only_image": true,
+          "gain_changes_pixels_preserves_geometry": true,
+          "depth_changes_field_and_scale": true,
+          "size_preserves_support_and_field": true,
+          "optional_annotations": true,
+          "five_probe_models_rendered": true,
+          "window_locators": true,
+          "screen_structure_hover_and_fade": true,
+          "keyboard_help_and_auto_fade": true,
+          "guides_do_not_move_anatomy": true,
+          "floating_size_preserves_image": true,
+          "narrow_screen_does_not_cover_all_probe_controls": true
+        },
+        "cinco_cabezales": true,
+        "planos": 15,
+        "html_sha256": "1a831579897d10e40d29ff7e04533d5ee503b8109bccbc61a7a3d742f178ee03"
+      },
+      "navegador_integrado": {
+        "fecha": "2026-12-17",
+        "navegador": "ChatGPT in-app browser, pestaña existente de EcoCorazón",
+        "url": "https://ecocorazon.pythonanywhere.com/#solo-sonda",
+        "observado": "Recarga de la publicación; tamaño visible 1.6×, Señales 3D desactivadas, sin rótulos permanentes sobre la sonda; monitor compacto con ampliación. Activación de Tórax: lista de 15 planos, apoyo y marca de PLAX, indicador derecho y corte visible.",
+        "ancho_aproximado_px": 348,
+        "chrome_habitual_extension_instalada_y_activa": "No comprobado; no se inspeccionó el inventario de extensiones ni se cambió ninguna.",
+        "limite": "La observación del navegador integrado no acredita compatibilidad de un perfil Chrome habitual con su extensión interferente activa."
+      },
+      "clinicamente_validado": false,
+      "guias_activas_al_inicio": true
+    },
+    "selection_and_inspection": {
+      "fecha": "2026-12-17",
+      "html_sha256": "6c6c6ab80e980dfa566922e618cf7c467d6d0caa51397cb1044e1bbb2579ceee",
+      "recuadro_marker": "Eliminado del HTML y del posicionamiento de orientación. La marca física coloreada se conserva; activar Señales 3D no recrea el recuadro.",
+      "guias": "Activas inicialmente e independientes de Señales 3D. Q Slide, W Rotate, E Tilt, R Rock, Y Compress muestran sus guías; T Free reúne guías seleccionables y vuelve a activarlas si estaban ocultas. Se conserva su opción de ocultación.",
+      "seleccion": "Clic/toque en un contorno o rótulo del monitor alterna una marca con nombre y borde amarillo; pueden marcarse varias estructuras. La lista permite la misma operación con teclado. Solo rótulos marcados filtra nombres, no tejidos ni adquisición. Limpiar marcas las retira. La elección se conserva en la sesión y se indica si queda fuera del corte.",
+      "correspondencia": "Tórax: selección desde los contornos geométricos y las mismas cajas de rótulos que se dibujan. Objetos: clasificación del mismo píxel del corte y cajas de nombres. Conversión de coordenadas respeta el relleno de object-fit y el canvas flotante, sin segundo motor.",
+      "inspeccion": "Fijar sonda · vista 360° congela mano, apoyo y plano. Cámara temporal independiente con órbita, pan, zoom y teclado; no modifica la base preparada ni el taller. La selección en monitor sigue disponible. Reencuadrar restaura la vista de entrada; Volver a usar transductor o Escape recuperan cámara previa y mano sin saltos, incluso desde una base desplazada.",
+      "interfaz_fija": "Corte fijado y Ecografía · corte fijo se indican explícitamente; los controles que cambiarían adquisición/estructuras se desactivan durante la inspección. Cambiar de entorno sale de inspección. La opción se ofrece en Solo sonda y Tórax, no en el taller aislado ni en la fotografía fija.",
+      "datos_geometricos_y_ventanas_sin_cambios": true,
+      "limites": "No se mejora ni se valida anatomía/acústica en este cambio de interacción. Marca con nombres del modelo, no anotación diagnóstica ni medición. Selecciones y cámara temporal viven en la sesión. Prueba táctil emulada; dispositivo físico y perfil Chrome con extensión interferente activa no comprobados."
+    }
+  },
+  "context_help": {
+    "module": "src/ayudas-contextuales.js",
+    "scope": "Current application 08 controls and 3D hovering; no historical files modified",
+    "default_enabled": true,
+    "readData_preserved": true,
+    "learning": {
+      "alcance": "Selector de sonda, nombre, frecuencia, ficha, piezas 3D, etiquetas de controles, ventanas, grupos desplegables y nuevos objetos. Se conserva activación/desactivación y foco de teclado.",
+      "contenido": "Cada perfil explica qué es, estructuras exploradas, ejemplos de POCUS y criterio básico de elección. POCUS se desarrolla en español. MHz explica el compromiso entre detalle y penetración, con referencia al modelo que respalda la banda.",
+      "fuentes": [
+        {
+          "author": "ACEP Sonoguide",
+          "url": "https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner",
+          "reviewed": "2026-12-16",
+          "scope": "Texto: frecuencia, resolución, penetración, tipos de transductor y modo B."
+        },
+        {
+          "author": "Schmidt et al., Intensive Care Ultrasound I",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5475422/",
+          "reviewed": "2026-12-16",
+          "scope": "Texto y figuras: tipos de transductor, aplicaciones vasculares, tejidos blandos y pleura. Videos no observados en esta fase."
+        },
+        {
+          "author": "Philips EPIQ CVx",
+          "url": "https://www.documents.philips.com/assets/20211103/3632f8cfc02949daabe1add50165feef.pdf",
+          "reviewed": "2026-12-16",
+          "scope": "Especificaciones de bandas y aplicaciones de los modelos de referencia."
+        }
+      ],
+      "regresion": "Cambiar de lineal a convexa cambia la explicación; no queda una descripción del perfil anterior."
+    },
+    "fade_ms": 900,
+    "reading_ms": [
+      4500,
+      12000
+    ],
+    "structure_help_on_live_screen": true,
+    "drag_hides_immediately": true
+  },
+  "thorax_practice": {
+    "fecha": "2026-12-17",
+    "version": "08",
+    "latidos": false,
+    "datos": "plataforma/data/torax-practica.json",
+    "constructor": "plataforma/tools/anatomia/preparar-torax.py",
+    "ajuste": "Corazón V2.3 como conjunto: registro de escala uniforme, sin cizalla ni reflexión. Orientación del ápex hacia la proyección del quinto espacio intercostal izquierdo. Superficie de apoyo inferida por fuera de las costillas.",
+    "mallas_cardiacas_originales_y_ocho_presets_sin_cambios": true,
+    "interaccion": "Slide recorre la superficie curva; Rotate/Tilt/Rock y T conservan el apoyo. Cambiar cámara conserva la pantalla. Las intersecciones de las mismas mallas se muestran en 3D y monitor.",
+    "limites": "Corte geométrico educativo, no propagación acústica ni B-mode clínico. Encaje por referencias, no registro de un solo estudio de paciente. Piel inferida. Sin pericardio, gravedad postural, latidos, compresión de órganos ni sombra acústica real. Tacto físico y validación clínica pendientes.",
+    "html_sha256": "6c6c6ab80e980dfa566922e618cf7c467d6d0caa51397cb1044e1bbb2579ceee",
+    "indicador": "Selector visible junto al monitor; derecha por defecto en Tórax. Cambiar lado refleja la imagen, conserva sonda, plano y anatomía. Preferencia independiente por contexto.",
+    "estructuras": "Rótulos mayores y contornos con contraste; Corte limpio prioriza estructuras de la ventana. Otras cavidades/valvas principales cruzadas permanecen tenues como contexto, sin falsificar el plano; ramas pequeñas son detalle opcional. TSVI es región, no quinta cavidad.",
+    "imagen": "Ganancia de brillo ilustrativa (0–100%, sin dB acústicos). Profundidad 4–30 cm compartida entre campo 3D y monitor.",
+    "referencias_oseas": "Esternón con línea central sin zigzag y costillas 2–6; guías opcionales. Rótulos óseos ligados a Señales 3D; localizadores independientes.",
+    "registro_vascular": "Trayectos caudales de aorta y VCI con referencia corporal y transición suave, sin aplicar la inclinación del corazón a toda su longitud. VCI a la derecha del paciente y aorta a la izquierda en sus segmentos caudales; uniones proximales sin desplazamiento.",
+    "ventanas_nuevo_contexto": "Paraesternal · eje largo; Paraesternal · corto aórtico; Paraesternal · corto mitral; Paraesternal · corto papilar; Paraesternal · corto apical; Paraesternal · entrada del VD; Paraesternal · salida del VD; Apical · cuatro cámaras; Apical · cinco cámaras; Apical · dos cámaras; Apical · tres cámaras; Apical · centrada en VD; Subcostal · cuatro cámaras; Subcostal · cava inferior; Supraesternal · arco aórtico",
+    "comparacion_ase": "Revisión visual ASE 2019 páginas 19, 21, 22, 23 y 24. Página 23 usada para corregir espejo A3C. BSE: metadatos/resultados de búsqueda, página directa bloqueada; no lectura completa atribuida. No se redistribuyen páginas de referencia ni imágenes clínicas en el simulador.",
+    "clinicamente_validado": false,
+    "guia_colocacion": "15 planos con lugar de apoyo, dirección de marca y estructuras objetivo; selector, ayuda contextual y listado Todas las ventanas · dónde apoyar.",
+    "ventanas": 15,
+    "superficie_y_apoyo": "Superficie inferida con potencia 2.8, exterior a la referencia de costillas. Apoyo apical más lateral (X=12.5 cm en este montaje); no cambia postura, mallas ni proporciones cardíacas. No piel segmentada ni registro de paciente.",
+    "calibracion_cinco_camaras": "A5C conserva apoyo y marca de A4C; roll -25°/tilt -9.5° dan separación de plano de 26.635° en estas mallas. Contiene cuatro cámaras, mitral, aórtica y aorta proximal. Son calibraciones geométricas del modelo, no ángulos clínicos indicados al alumno.",
+    "apicales": "A2C gira alrededor del rayo apoyo–mitral y centra ese rayo. A3C corrige el espejo del monitor: VI a izquierda y salida aórtica a derecha, con marca hacia hombro derecho según ASE.",
+    "seleccion_de_estructuras": "Clic/toque en un contorno o rótulo del monitor alterna una marca con nombre y borde amarillo; pueden marcarse varias estructuras. La lista permite la misma operación con teclado. Solo rótulos marcados filtra nombres, no tejidos ni adquisición. Limpiar marcas las retira. La elección se conserva en la sesión y se indica si queda fuera del corte.",
+    "inspeccion360": "Fijar sonda · vista 360° congela mano, apoyo y plano. Cámara temporal independiente con órbita, pan, zoom y teclado; no modifica la base preparada ni el taller. La selección en monitor sigue disponible. Reencuadrar restaura la vista de entrada; Volver a usar transductor o Escape recuperan cámara previa y mano sin saltos, incluso desde una base desplazada."
+  }
+}

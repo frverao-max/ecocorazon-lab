@@ -1,0 +1,16 @@
+(async()=>{
+ const dataSet=await data('practica-transductor.json'),config=dataSet.targets.compression,model=practiceCompression.create(config),app=sceneSetup({target:[0,0,-2],span:12,view:[.55,-1,.5]});
+ const items=[{type:'vein',x:-1.4,fill:.25,color:0x5b9cc8},{type:'artery',x:1.4,fill:.7,color:0xd9907b}];let load=0;
+ const surface=new THREE.Mesh(new THREE.PlaneGeometry(8,8,36,36),new THREE.MeshStandardMaterial({color:0xd5baa1,opacity:.48,transparent:true,side:THREE.DoubleSide,depthWrite:false}));app.scene.add(surface);
+ const vessels=items.map(item=>{const geo=tubeWallGeometry(.75,7,item.type==='vein'?.10:.17),mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:item.color,roughness:.7,side:THREE.DoubleSide}));mesh.position.set(item.x,0,-2.3);app.scene.add(mesh);return{item,mesh,rest:geo.attributes.position.array.slice()};});
+ const can=document.createElement('canvas');can.width=300;can.height=180;can.className='screen lab-monitor';$('stage').append(can);const ctx=can.getContext('2d');
+ function update(){const contact={enabled:true,load,x:0,y:0},patch=surface.geometry.attributes.position;for(let i=0;i<patch.count;i++)patch.setZ(i,-model.indentation(contact,patch.getX(i),patch.getY(i)));patch.needsUpdate=true;surface.geometry.computeVertexNormals();const summaries=[];let inverseError=0;
+ ctx.fillStyle='#09131a';ctx.fillRect(0,0,300,180);
+ for(const {item,mesh,rest}of vessels){mesh.updateMatrixWorld(true);const def=model.tube({kind:'vessel',vesselType:item.type,internalSupport:item.fill},mesh.matrixWorld,new THREE.Matrix4(),contact),p=mesh.geometry.attributes.position;
+ for(let i=0;i<p.count;i++){const v=Array.from(rest.slice(i*3,i*3+3)),q=def.forward(...v),r=def.inverse(...q);inverseError=Math.max(inverseError,Math.hypot(...r.map((n,j)=>n-v[j])));p.setXYZ(i,...q);}p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();const s=def.summary();summaries.push(s);
+ const centreX=150+item.x*32,centreY=90-s.shift*35;ctx.strokeStyle=item.type==='vein'?'#93bbde':'#f3b598';ctx.lineWidth=item.type==='vein'?3:5;ctx.fillStyle='#1b2023';ctx.beginPath();ctx.ellipse(centreX,centreY,.75*s.width*32,.75*s.height*32,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#d6e4e8';ctx.font='12px Segoe UI';ctx.fillText(item.type==='vein'?'Vena':'Arteria',centreX-16,35);}
+ app.render();check([['Deformación invertible',inverseError<1e-8],['Geometría del vaso y sección comparten coeficientes',summaries.every(s=>s.height>0&&s.width>=1)],['Altura de reposo conservada al liberar',load>0?true:summaries.every(s=>Math.abs(s.height-1)<1e-9)],['Perfil venoso más deformable con soporte inicial',items[0].fill!==.25||items[1].fill!==.7||summaries[0].height<=summaries[1].height+1e-9]]);
+ status('Vena: '+(summaries[0].height*100).toFixed(1)+'% de altura\nArteria: '+(summaries[1].height*100).toFixed(1)+'% de altura\nError inverso: '+inverseError.toExponential(1));
+ window.lab.snapshot=()=>({load,vein:summaries[0],artery:summaries[1],inverseError});}
+ range('load','Carga relativa',0,1,.05,0,'',v=>{load=v;update();});range('vein-fill','Soporte interno vena',0,1,.05,.25,'',v=>{items[0].fill=v;update();});range('artery-fill','Soporte interno arteria',0,1,.05,.7,'',v=>{items[1].fill=v;update();});update();finish();
+})().catch(e=>{status(e.message);throw e;});

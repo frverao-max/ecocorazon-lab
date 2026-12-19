@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tríada portal · EcoCorazón</title>
+  <link rel="stylesheet" href="../comun/estilo.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div><a href="../index.html" data-help="Volver al catálogo de componentes aislados de EcoCorazón.">‹ EcoCorazón · Laboratorios</a>
+  <h1>Hígado y tríada portal</h1></div>
+  <div class="bar"><label><input type="checkbox" id="help" checked data-help="Mostrar una explicación al señalar o enfocar cada control."> Ayudas</label>
+  <button id="reset" data-help="Volver al encuadre del hígado con todas las redes y el corte de la bifurcación portal.">Restablecer</button></div>
+</header>
+<div id="loading" role="status">Preparando el hígado y las conexiones venosas…</div>
+<main hidden id="workbench">
+  <section class="viewer">
+    <div id="stage" class="stage">
+      <canvas id="labels" aria-hidden="true"></canvas>
+      <div class="bar camera">
+        <button id="liverView" data-help="Ampliar el hígado desde delante y ligeramente desde abajo. Anterior y Posterior recuperan el corazón completo.">Hígado</button>
+        <button id="hilumView" data-help="Enfocar el hilio, mostrar la arteria, la porta y la vía biliar y abrir un corte transversal de la tríada.">Tríada</button>
+        <button id="sacView" data-help="Enfocar el cuello, cuerpo y fondo de la vesícula y mostrar el corte sobre su eje largo.">Vesícula</button>
+        <button id="front" data-help="Mirar al paciente de frente. Su derecha queda a tu izquierda.">Anterior</button>
+        <button id="back" data-help="Mirar desde el dorso para inspeccionar la cava retrohepática.">Posterior</button>
+        <button id="focus" data-help="Centrar y ampliar la unión de las tres ramas con la cava.">Confluencia</button>
+        <button id="circuitView" aria-pressed="false" data-help="Ver la cava inferior desde atrás y seguir el aporte de la porta y la arteria hasta el drenaje venoso y la aurícula derecha. Elige un segmento para aislar su recorrido.">Cava y corazón</button>
+      </div>
+      <span class="stage-tip">Toca para elegir · arrastra para girar · rueda para acercar</span>
+    </div>
+    <div id="contactBar" hidden>
+      <canvas id="skinProfile" width="364" height="156" role="img" tabindex="0" aria-label="Perfil ampliado del contacto entre la piel y el transductor" data-help="Perfil perpendicular al corte. La línea discontinua marca el nivel sin comprimir. El punto turquesa es el pivote del cabezal. El contorno salmón muestra la piel simulada."></canvas>
+      <div class="skinControls">
+        <div class="skinRow">
+          <label><input id="skinOn" type="checkbox" checked data-help="Apoya la sectorial sobre una superficie local inferida de las mallas. Al desactivar se recupera la vista de detalle sin piel. La referencia exterior es propia de cada ventana."> Piel</label>
+          <output id="skinDepth" for="skinLoad"></output>
+          <button id="releaseSkin" data-help="Retira toda la carga. El centro de la cara vuelve a la superficie de reposo sin cambiar la inclinación ni la posición lateral.">Soltar</button>
+        </div>
+        <div class="skinRow"><label for="skinLoad">Compresión</label><output id="skinValue" for="skinLoad"></output></div>
+        <input type="range" min="0" max="100" step="1" value="0" id="skinLoad" data-help="Carga relativa de 0 a 100 %. Aumentarla hunde el cabezal y la piel hasta 5 mm en el modelo. Arrastra el mango verticalmente o usa las flechas de este control. El porcentaje carece de equivalencia en presión clínica.">
+      </div>
+    </div>
+    <div id="motionPanel" hidden>
+      <div class="rhythms">
+        <button id="motionToggle" aria-pressed="true" data-help="Pausa o reanuda la anatomía y la adquisición en la misma fase. Recorrer controla por separado los puntos de la circulación.">Pausar ciclos</button>
+        <label><input type="checkbox" id="breathing" checked data-help="Respiración espontánea. Al inspirar desciende el hígado y se estrechan la cava y las suprahepáticas. Desactiva para aislar el latido."> Respiración</label>
+        <label><input type="checkbox" id="beating" checked data-help="El ciclo del corazón mueve la unión de la aurícula derecha con la cava y modula el calibre venoso. Desactiva para aislar la respiración."> Latido</label>
+        <button id="tuneMotion" aria-expanded="false" aria-controls="motionSettings" data-help="Ajusta las frecuencias o congela una fase para comparar inspiración, espiración y latido.">Ajustar ciclos</button>
+      </div>
+      <div class="phaseLine">
+        <span id="breathText"></span><span id="heartText"></span>
+        <output id="motionRate" tabindex="0" aria-live="off" data-help="Frecuencia observada entre actualizaciones del modelo y del corte. Ajustar ciclos muestra la mediana y el percentil 95 de los intervalos en milisegundos."></output>
+      </div>
+      <div id="motionSettings" hidden>
+        <div id="motionStats" tabindex="0" data-help="La mediana describe el intervalo típico. El 95 % de los intervalos dura como máximo el P95. La prueba mide actualizaciones de la escena y el corte, no la frecuencia física de la pantalla."></div>
+        <label>Resp/min <input type="range" id="rpm" min="6" max="30" value="14" data-help="Respiraciones por minuto de la animación espontánea. La inspiración ocupa el 40 % del ciclo elegido."><output id="valueRpm">14</output></label>
+        <label>Lat/min <input type="range" id="bpm" min="45" max="120" value="72" data-help="Latidos por minuto del modelo. Cambia la duración del ciclo sin reiniciar su fase."><output id="valueBpm">72</output></label>
+        <label>Fase resp. <input type="range" id="lungPhase" min="0" max="100" step=".1" value="0" data-help="Explora un ciclo con la cámara fija. 0 % corresponde al final de espiración y 40 % al final de inspiración. Moverlo pausa ambos ciclos."><output id="lungPct"></output></label>
+        <label>Fase card. <input type="range" id="beatPhase" min="0" max="100" step=".1" value="0" data-help="Selecciona el instante del latido en porcentaje del ciclo. La contracción auricular se sitúa al final. Moverlo pausa ambos ciclos."><output id="beatPct"></output></label>
+        <div class="bar">
+          <button id="airOut" data-help="Congela el fin de la espiración y conserva la fase cardíaca para comparar la luz venosa.">Fin espiración</button>
+          <button id="airIn" data-help="Congela el fin de la inspiración espontánea sin cambiar el instante del latido.">Fin inspiración</button>
+          <button id="atrialKick" data-help="Congela la contracción auricular tardía sin modificar la fase respiratoria.">Contracción auricular</button>
+        </div>
+      </div>
+    </div>
+    <div id="flowGuide" hidden>
+      <div id="flowSteps" role="group" aria-label="Etapas de la circulación hepática">
+        <button data-help="Corte del hilio. Los trazos verde y rojo siguen la vena porta y la arteria hepática hacia el hígado.">1 · Aporte</button>
+        <button data-help="La sangre pasa por los sinusoides hacia las venas centrales. Se muestra el territorio sin inventar vasos microscópicos.">2 · Sinusoides</button>
+        <button data-help="Ver las tres venas suprahepáticas en el plano de sus desembocaduras. Selecciona I para seguir la vena corta del caudado.">3 · Drenaje</button>
+        <button data-help="Seguir la vena cava inferior (VCI) en un corte longitudinal hasta su entrada en la aurícula derecha (AD).">4 · VCI → AD</button>
+      </div>
+      <p id="flowNote" aria-live="polite"></p>
+    </div>
+    <div class="below">
+      <div class="bar treeLayers">
+        <label><input type="checkbox" id="portalLayer" checked data-help="Mostrar en 3D el tronco portal, las ramas derecha e izquierda y sus pedículos. El corte conserva toda la anatomía."> <span>Vena porta</span></label>
+        <label class="ha"><input type="checkbox" id="arteryLayer" checked data-help="Mostrar la hepática común, propia, derecha e izquierda, sus ramas sectoriales, segmentarias y císticas en 3D."> Arteria</label>
+        <label class="bd"><input type="checkbox" id="bileLayer" checked data-help="Mostrar los conductos intrahepáticos y extrahepáticos, el cístico y la vesícula biliar en 3D."> Vía biliar</label>
+        <label><input id="outflowLayer" type="checkbox" checked data-help="Mostrar las tres venas suprahepáticas, sus afluentes, la vena corta del caudado y la cava en 3D."> Drenaje</label>
+        <button id="vesselsOnly" aria-pressed="false" data-help="Ocultar el hígado y el corazón para comparar las redes y la vesícula. El corte conserva la anatomía.">Solo redes</button>
+      </div>
+      <div class="bar branches" id="branches" role="group" aria-label="Vena suprahepática"></div>
+      <div class="bar journey">
+        <select id="routeMode" aria-label="Sentido del recorrido" data-help="Sigue la entrada por porta o arteria, el drenaje venoso, o la salida biliar desde el hígado o la vesícula hasta el colédoco.">
+          <option value="out">Drenaje</option><option value="in">Porta</option>
+          <option value="arterial">Arteria</option><option value="ducts">Bilis</option>
+          <option value="empty">Vesícula</option><option value="cysticA">A. cística</option>
+          <option value="circuit">Hígado → AD</option>
+        </select>
+        <button id="play" data-help="Seguir la ruta elegida. Selecciona un segmento para limitar el recorrido a sus ramas. El punto marca el sentido sin estimar velocidades.">▶ Recorrer</button>
+        <input id="progress" aria-label="Posición sobre la ruta" type="range" min="0" max="100" step=".1" value="0" data-help="Avanzar por el recorrido elegido. En Hígado → AD se actualiza el corte al cambiar de etapa. La posición indica progreso en la demostración, sin medir tiempo de tránsito.">
+        <output id="location">Suprahepáticas</output>
+      </div>
+      <div class="bar layers">
+        <label>Hígado <input id="opacity" type="range" min="0" max="100" value="47" data-help="Cambiar la opacidad del hígado en 3D para ver las venas a través del parénquima."> <output id="percent">47 %</output></label>
+        <label><input id="heart" type="checkbox" checked data-help="Mostrar el resto del corazón como referencia de la aurícula derecha."> Corazón</label>
+        <label><input id="native" type="checkbox" data-help="Superponer en blanco los cuatro componentes de la malla ivc original para comparar sus límites con la reconstrucción."> Malla original</label>
+        <label><input id="names" type="checkbox" checked data-help="Identificar las ramas, el hígado, la cava inferior y la aurícula derecha en el espacio."> Rótulos</label>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="bar heading" id="planeHeading"><h2>Corte en vivo</h2>
+      <button id="framePlane" data-help="Orienta la cámara para ver la sonda, el plano y su profundidad en perspectiva. Mantiene el corte y la anatomía en su sitio.">Encuadrar</button>
+      <label><input id="showPlane" type="checkbox" checked data-help="Muestra la misma sección sobre la anatomía. El círculo azul señala el lado de la marca de la sonda y el rombo ámbar, el opuesto. La guía se activa al desplazar o inclinar."> Plano 3D</label>
+    </div>
+    <div class="bar modes">
+      <select id="plane" aria-label="Orientación del corte" data-help="Explora las ramas en transversal, los tres puntos de entrada en oblicuo o el trayecto de la cava hasta la aurícula en longitudinal.">
+        <option value="transverse">Transversal</option>
+        <option value="hilum">Tríada portal</option>
+        <option value="vesicle">Eje de la vesícula</option>
+        <option value="portal" selected>Bifurcación portal</option>
+        <option value="segment" id="segmentPlane" disabled>Pedículo segmentario</option>
+        <option value="branch" id="branchPlane" disabled>Sección de rama</option>
+        <option value="junction">Tres desembocaduras</option>
+        <option value="short">Caudado → VCI</option>
+        <option value="sagittal">VCI → aurícula derecha</option>
+      </select>
+      <button id="bmode" aria-pressed="false" data-help="Alternar entre el mapa de tejidos y la imagen sintética de pulso-eco de este mismo plano.">B-mode</button>
+    </div>
+    <div class="bar heading probeMode">
+      <label><input id="sectorProbe" type="checkbox" checked data-help="Con el sector activo, la sonda gira sobre el centro de su cara acústica. El anillo turquesa marca el apoyo. Con la piel activa, mantén la carga para inclinar sin desplazar el apoyo. Desactiva para comparar con el corte rectangular que gira sobre su centro profundo."> <span id="probeTitle">Sectorial · apoyo fijo</span></label>
+      <button id="zeroPose" data-help="Vuelve a 0 cm y 0° en esta ventana. Mantiene la compresión, la cámara y los ciclos. Pulsa Soltar para retirar la carga.">Centrar</button>
+    </div>
+    <div class="scanBox">
+      <canvas id="section" width="528" height="360" tabindex="0" aria-label="Sección anatómica actual"
+        aria-describedby="sampleInfo" aria-keyshortcuts="Enter ArrowUp ArrowDown ArrowLeft ArrowRight Escape"></canvas>
+      <span id="atrialLine" hidden aria-hidden="true"></span>
+      <span id="traceLine" hidden aria-hidden="true"></span>
+      <span id="sampleMark" hidden aria-hidden="true"></span>
+    </div>
+    <div id="planeGuide" tabindex="0" data-help="El vértice del abanico coincide con el centro de la cara acústica. Con Piel activa, el centro de la cara se mantiene sobre la superficie deformada. Arrastra el mango en horizontal para inclinar o en vertical para comprimir. La flecha señala hacia dónde aumenta la profundidad. La lista describe las estructuras que cruza el plano, incluso si las ocultas en 3D. Toca un punto del monitor para identificarlo.">
+      <div class="guideKey"><span>● Marca</span><label><input id="showBeam" type="checkbox" checked data-help="Activa la guía de emisión y retorno. El pulso turquesa avanza en abanico con la sectorial o en banda con la lineal. El eco ámbar ilustra el primer borde profundo en el eje, excluida la capa de piel. Los centímetros parten de la cara acústica. La animación está ralentizada y su amplitud es ilustrativa. Ocultarla conserva la adquisición."> Haz de sonido</label><span>Opuesto ◆</span></div>
+      <div id="beamInfo" hidden><span>↓ Pulso</span> · <span id="echoInfo"></span></div>
+      <div id="planeTissues"></div>
+    </div>
+    <div class="sample">
+      <output id="sampleInfo" for="section" aria-live="polite">Toca el corte para localizar un punto en 3D.</output>
+      <button id="locate" aria-pressed="false" data-help="Localiza el centro en 2D y 3D o borra la marca. En el corte usa las flechas para moverla y Esc para quitarla. En centímetros, la distancia lateral parte del eje central. El radio se mide desde el vértice del sector y la profundidad lineal desde el borde superior.">Localizar</button>
+    </div>
+    <div id="tracePanel" hidden>
+      <div class="traceStatus"><label><input type="checkbox" id="traceEnabled" checked data-help="En longitudinal se sigue la aurícula derecha estimada en violeta y la cava en turquesa, con escalas de profundidad independientes. Cada división es un segundo. Arriba se muestra la fase respiratoria programada. Las franjas se interrumpen si falta la luz. Solo se registra la porción del corte dentro del haz. Una franja recortada puede terminar en el límite del sector."> Trazado · 6 s</label>
+      <small id="atrialLimit" tabindex="0" hidden data-help="El borde del sector recorta la franja violeta. Su primer punto visible coincide con la apertura del haz y puede quedar dentro de la cavidad.">AD recortada por el haz</small><span>ahora →</span></div>
+      <div id="respLegend"></div>
+      <canvas id="motionTrace" width="660" height="264" aria-label="Fase respiratoria y límites de luz durante seis segundos" aria-describedby="respLegend"></canvas>
+    </div>
+    <div class="sliders">
+      <label for="slide">Desplazar plano <output id="slideOut"></output></label>
+      <input type="range" min="-5" max="5" value="0" id="slide" step=".05" data-help="Mueve el apoyo y el plano juntos en centímetros, perpendicularmente al corte inicial. Mantiene el ángulo. Observa dónde atraviesan el hígado y los vasos. En transversal, un valor positivo acerca el plano a la cabeza.">
+      <label for="tilt">Inclinar <output id="tiltOut"></output></label>
+      <input type="range" min="-55" max="55" id="tilt" value="0" step="1" data-help="Gira en grados alrededor del eje lateral. Con la sectorial se conserva el apoyo junto al anillo. Con la lineal se conserva el centro profundo del plano. Puedes perder la cava al inclinar.">
+    </div>
+    <p id="cutInfo"></p>
+    <section class="segments">
+      <div class="bar heading"><h2>Couinaud · 8 segmentos</h2>
+        <label><input type="checkbox" id="segmentLayer" checked data-help="Mostrar los ocho territorios docentes en el hígado y en el corte anatómico. IV se divide en IVa y IVb."> Color</label></div>
+      <div id="territories" role="group" aria-label="Territorio hepático"></div>
+      <div id="territoryInfo" aria-live="polite"></div>
+    </section>
+    <div class="checksPanel">
+      <select id="pathPick" aria-label="Explorar una rama" data-help="Elige un vaso o conducto en la lista o directamente en 3D. El plano corta su eje a mitad de trayecto. Recorrer sigue la ruta de entrada o salida. Para seleccionar el tejido detrás de un vaso, oculta su red.">
+        <option value="">Explorar una rama…</option>
+      </select>
+      <h2>Continuidad de la luz</h2>
+      <p id="checks"></p>
+      <details><summary data-help="Consultar las fuentes, los ajustes del modelo y el significado de las pruebas.">Geometría y límites</summary>
+        <p>El hígado procede del registro de EcoCorazón y la cava y la aurícula del atlas HRA. La segmentación de Couinaud es una aproximación por planos. El árbol portal, los afluentes, los radios internos y la transición a la aurícula son reconstrucciones docentes. El modelo representa una variante de drenaje.</p>
+        <p>Elige un territorio para destacar la porta verde, la arteria roja, la vía biliar amarilla y el drenaje venoso del segmento. El plano pasa por los extremos de su pedículo. Las cuatro redes están separadas. El modelo llega al nivel segmentario y representa una variante de distribución, sin microcirculación.</p>
+        <p>El hepático común se une al cístico para formar el colédoco. «Bilis» parte de los segmentos y «Vesícula» muestra el vaciamiento vesicular. El recorrido termina en el extremo del colédoco representado. No se calcula presión ni contracción. El B-mode usa fluido para la bilis y reflectores fibrosos en los bordes biliares y portales.</p>
+        <p>La reconstrucción une los tres trayectos y la cava en un volumen. El extremo superior entra en la cavidad de la AD. La pared auricular sigue siendo una malla independiente. Los extremos del volumen delimitan el tramo estudiado.</p>
+        <p>El relleno de sangre de la aurícula se estima entre los contornos de su pared en cada corte. Puede sobreestimar la cavidad junto a orificios. Los tres puntos del plano oblicuo indican centros de anillos de la malla original.</p>
+        <p>En VCI → aurícula derecha, la línea violeta registra la cavidad auricular estimada y la turquesa registra la VCI. Cada pista usa su propio intervalo de profundidad. La curva superior indica inspiración en verde y espiración en ámbar. Es un historial geométrico, sin modo M clínico ni medición de presión. La banda de sonido muestra un pulso ilustrativo ralentizado.</p>
+        <p>La sonda sectorial abre un abanico de 80°. Con Piel activa, la inclinación conserva el apoyo sobre una superficie local estimada. La carga relativa permite hasta 5 mm de hundimiento en este modelo educativo. El modo lineal conserva el pivote profundo y el campo rectangular. El lado de la marca puede verse a la derecha del modelo al girar la cámara.</p>
+        <p>El B-mode usa músculo como aproximación acústica para el hígado y grasa como fondo sintético. La escala parte de la cara acústica. La piel simulada usa material fibroso y se adapta a la sonda. La carga no comprime los órganos profundos. Los puntos animados muestran el sentido del recorrido, sin simular Doppler.</p>
+        <p>El localizador consulta la geometría en ambas vistas. En una unión, aproxima la rama según la distancia a su eje y su radio. La marca 3D señala la proyección del punto, incluso a través de otras capas. Se indican la distancia lateral al eje y, según el cabezal, el radio desde el vértice o la profundidad desde el borde superior. Al mover el plano, vuelve a consultar la misma posición de la imagen.</p>
+        <p>Dinámica ilustrativa en respiración espontánea. El hígado y sus vasos descienden y el calibre venoso cambia con la respiración y el ciclo cardíaco. Las fases son programadas. El plano longitudinal es fijo y los cortes de rama, caudado y confluencia siguen referencias móviles. El modo B usa un muestreo reducido en movimiento y recupera la resolución completa en pausa. La historia de la luz usa los contornos geométricos, sin cálculo de presión, velocidades, Doppler ni índices clínicos.</p>
+        <p>En «Cava y corazón» los trazos superpuestos indican el sentido sobre los ejes de los vasos, incluso detrás de los tejidos. La transición sinusoidal es conceptual. Los puntos representan etapas, sin calcular tiempos de tránsito, presiones ni velocidades. En esta variante las tres suprahepáticas entran por separado y una sola vena corta representa el drenaje del caudado.</p>
+        <a href="https://doi.org/10.48539/HBM564.WKNG.249" target="_blank" rel="noopener">HRA v1.3 · K. Browne y colaboradores</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </details>
+    </div>
+  </aside>
+</main>
+<div id="hint" role="tooltip" hidden></div>
+<script src="../../vendor/three-inline.js"></script>
+<script src="../../vendor/fflate-inline.js"></script>
+<script src="../comun/escena.js"></script>
+<script src="../../src/aspecto-modelos.js"></script>
+<script src="../../src/modelos-transductor.js"></script>
+<script src="../15-registro-motores/torax-bin.js"></script>
+<script src="../11-secciones-hra/seccion.js"></script>
+<script src="../11-secciones-hra/integracion-motores.js"></script>
+<script src="../12-fisica-acustica/fisica.js"></script>
+<script src="../13-motor-bmode/motor.js"></script>
+<script src="../14-cinematica-cardiopulmonar/motor.js"></script>
+<script src="../17-respiracion/mecanica.js"></script>
+<script src="../18-rendimiento/normales.js"></script>
+<script src="arboles.js"></script>
+<script src="triada.js"></script>
+<script src="anatomia.js"></script>
+<script src="couinaud.js"></script>
+<script src="seleccion.js"></script>
+<script src="../../src/compresion-practica.js"></script>
+<script src="contacto.js"></script>
+<script src="cortes.js"></script>
+<script src="circulacion.js"></script>
+<script src="dinamica.js"></script>
+<script src="directo.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

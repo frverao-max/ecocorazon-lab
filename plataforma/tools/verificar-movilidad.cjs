@@ -1,0 +1,1 @@
+require('./verificar-app.cjs');

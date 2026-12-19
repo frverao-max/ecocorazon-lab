@@ -1,0 +1,193 @@
+{
+  "source": "https://purl.humanatlas.io/ref-organ/heart-male/v1.3",
+  "doi": "10.48539/HBM564.WKNG.249",
+  "license": "CC BY 4.0",
+  "source_sha256": "689df039c8bc264ea06a44cd926762976f0666c0ff2dc532d046409b185e6b0c",
+  "units": "cm",
+  "mesh_count": 14,
+  "method": "Uniform similarity (nine matching bounding-box centres)",
+  "rms_cm": 1.022127643402253,
+  "scale": 1.0407993439140173,
+  "matrix": [
+    [
+      0.9813236878464394,
+      -0.21190988049529547,
+      0.2745201204133903,
+      7.786807151156123
+    ],
+    [
+      0.23973690083891036,
+      1.0098466104334807,
+      -0.0774552520105203,
+      -48.14942386566048
+    ],
+    [
+      -0.2505859380321793,
+      0.13626188108318601,
+      1.0009508787728063,
+      -7.751482995954207
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "comparisons": [
+    {
+      "key": "mitral_valve",
+      "source_name": "VH_M_mitral_valve",
+      "atlas_extent_cm": [
+        3.659698137,
+        4.108532399999994,
+        3.0456450750000004
+      ],
+      "ecocorazon_extent_cm": [
+        3.402476,
+        3.241347,
+        2.788799
+      ],
+      "atlas_vertices": 3234,
+      "ecocorazon_vertices": 5790,
+      "centre_residual_cm": 1.3185009709095556
+    },
+    {
+      "key": "tricuspid_valve",
+      "source_name": "VH_M_tricuspid_valve",
+      "atlas_extent_cm": [
+        3.7727904499999996,
+        4.619247399999999,
+        3.7600903800000003
+      ],
+      "ecocorazon_extent_cm": [
+        2.533906,
+        4.368549,
+        4.058533
+      ],
+      "atlas_vertices": 6245,
+      "ecocorazon_vertices": 7960,
+      "centre_residual_cm": 0.8527210565440951
+    },
+    {
+      "key": "aortic_valve",
+      "source_name": "VH_M_aortic_valve",
+      "atlas_extent_cm": [
+        2.46739801,
+        2.5410472999999953,
+        2.1457064500000005
+      ],
+      "ecocorazon_extent_cm": [
+        2.012282,
+        2.2747100000000002,
+        2.349974
+      ],
+      "atlas_vertices": 1372,
+      "ecocorazon_vertices": 7330,
+      "centre_residual_cm": 0.613804062618014
+    },
+    {
+      "key": "pulmonary_valve",
+      "source_name": "VH_M_pulmonary_valve",
+      "atlas_extent_cm": [
+        2.5717133170000004,
+        2.4220913000000053,
+        2.30222747
+      ],
+      "ecocorazon_extent_cm": [
+        2.444691,
+        2.3799310000000005,
+        1.7340259999999996
+      ],
+      "atlas_vertices": 6644,
+      "ecocorazon_vertices": 7330,
+      "centre_residual_cm": 1.5229342421454748
+    },
+    {
+      "key": "left_cardiac_atrium",
+      "source_name": "VH_M_left_cardiac_atrium",
+      "atlas_extent_cm": [
+        7.296187590000001,
+        7.215560000000011,
+        4.69716461
+      ],
+      "ecocorazon_extent_cm": [
+        7.719151,
+        7.372235999999999,
+        6.894138
+      ],
+      "atlas_vertices": 16967,
+      "ecocorazon_vertices": 11253,
+      "centre_residual_cm": 0.5876808929195702
+    },
+    {
+      "key": "right_cardiac_atrium",
+      "source_name": "VH_M_right_cardiac_atrium",
+      "atlas_extent_cm": [
+        5.2143283,
+        9.579883199999998,
+        6.281008687999999
+      ],
+      "ecocorazon_extent_cm": [
+        5.816516,
+        8.403182000000001,
+        9.607085000000001
+      ],
+      "atlas_vertices": 24068,
+      "ecocorazon_vertices": 12576,
+      "centre_residual_cm": 1.0641357323976068
+    },
+    {
+      "key": "right_ventricle",
+      "source_name": "VH_M_heart_right_ventricle",
+      "atlas_extent_cm": [
+        8.31189472,
+        9.767433400000002,
+        6.534371149999999
+      ],
+      "ecocorazon_extent_cm": [
+        8.825912,
+        10.528431,
+        6.901532
+      ],
+      "atlas_vertices": 13761,
+      "ecocorazon_vertices": 23863,
+      "centre_residual_cm": 0.8690522112943059
+    },
+    {
+      "key": "interventricular_septum",
+      "source_name": "VH_M_interventricular_septum",
+      "atlas_extent_cm": [
+        5.187292589999999,
+        7.248265099999998,
+        6.676294559999999
+      ],
+      "ecocorazon_extent_cm": [
+        6.395294000000001,
+        6.622946,
+        6.904433
+      ],
+      "atlas_vertices": 4039,
+      "ecocorazon_vertices": 2957,
+      "centre_residual_cm": 0.49321397792963995
+    },
+    {
+      "key": "left_ventricle",
+      "source_name": "VH_M_heart_left_ventricle",
+      "atlas_extent_cm": [
+        7.636421875000001,
+        7.681199999999997,
+        9.2605011
+      ],
+      "ecocorazon_extent_cm": [
+        10.706477,
+        9.368784999999999,
+        10.163698
+      ],
+      "atlas_vertices": 4677,
+      "ecocorazon_vertices": 13396,
+      "centre_residual_cm": 1.328448970817413
+    }
+  ],
+  "clinical_validation": false
+}

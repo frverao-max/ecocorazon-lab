@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Uso de EcoCorazón{% endblock %}
+{% block content %}
+<h1>Uso de EcoCorazón</h1>
+<p>Últimos 30 días. El tiempo es aproximado y se registra en tramos de 15 segundos con la pestaña visible. Deja de contar tras dos minutos sin interacción.</p>
+<form method="get">
+  <label>Usuario exacto <input name="usuario" value="{{ username }}" maxlength="150"></label>
+  <button>Filtrar</button> <a href="{% url 'uso' %}">Ver todos</a>
+</form>
+<h2>Tiempo activo por cuenta</h2>
+<ul>{% for name, duration in users %}<li><a href="?usuario={{ name|urlencode }}">{{ name }}</a> · {{ duration }}</li>{% empty %}<li>Sin tiempo activo registrado.</li>{% endfor %}</ul>
+<h2>Ventanas por tiempo activo</h2>
+<ol>{% for label, duration in windows %}<li>{{ label }} · {{ duration }}</li>{% empty %}<li>Sin ventanas registradas.</li>{% endfor %}</ol>
+<h2>Funciones por número de usos</h2>
+<ol>{% for label, count in actions %}<li>{{ label }} · {{ count }}</li>{% empty %}<li>Sin funciones registradas.</li>{% endfor %}</ol>
+<h2>Últimas aperturas del visor</h2>
+<ul>{% for event in opens %}<li>{{ event.occurred_at|date:"d/m/Y H:i:s" }} · {{ event.username }}</li>{% empty %}<li>Sin aperturas registradas.</li>{% endfor %}</ul>
+{% endblock %}

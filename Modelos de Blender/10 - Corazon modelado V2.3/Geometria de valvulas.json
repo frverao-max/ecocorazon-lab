@@ -1,0 +1,119 @@
+{
+  "source_sha256": "cc393e8917141d978269e1f77ec60e3265a556edab79535880e46ca6184017f8",
+  "patient_axes": {
+    "X": "+ izquierda",
+    "Y": "+ cabeza",
+    "Z": "+ anterior"
+  },
+  "valves": {
+    "mitral_valve": {
+      "c": [
+        0.003925790190696716,
+        -0.005014816522598267,
+        0.0010339081287384032
+      ],
+      "n": [
+        0.7820279002189636,
+        -0.4217474162578583,
+        0.4588697850704193
+      ],
+      "components": [
+        "mitral_valve_ring",
+        "mitral_valve_leaflet_1",
+        "mitral_valve_leaflet_2",
+        "mitral_valve_leaflet_chord_1_1",
+        "mitral_valve_leaflet_chord_1_2",
+        "mitral_valve_leaflet_chord_1_3",
+        "mitral_valve_leaflet_chord_1_4",
+        "mitral_valve_leaflet_chord_1_5",
+        "mitral_valve_leaflet_chord_2_1",
+        "mitral_valve_leaflet_chord_2_2",
+        "mitral_valve_leaflet_chord_2_3",
+        "mitral_valve_leaflet_chord_2_4",
+        "mitral_valve_leaflet_chord_2_5"
+      ],
+      "leaflets": 2,
+      "units": "m",
+      "static": true
+    },
+    "tricuspid_valve": {
+      "c": [
+        -0.011511250734329223,
+        -0.01765947461128235,
+        0.033850054740905765
+      ],
+      "n": [
+        0.9420856237411499,
+        -0.11840619891881943,
+        0.31377479434013367
+      ],
+      "components": [
+        "tricuspid_valve_ring",
+        "tricuspid_valve_leaflet_1",
+        "tricuspid_valve_leaflet_2",
+        "tricuspid_valve_leaflet_3",
+        "tricuspid_valve_leaflet_chord_1_1",
+        "tricuspid_valve_leaflet_chord_1_2",
+        "tricuspid_valve_leaflet_chord_1_3",
+        "tricuspid_valve_leaflet_chord_1_4",
+        "tricuspid_valve_leaflet_chord_1_5",
+        "tricuspid_valve_leaflet_chord_2_1",
+        "tricuspid_valve_leaflet_chord_2_2",
+        "tricuspid_valve_leaflet_chord_2_3",
+        "tricuspid_valve_leaflet_chord_2_4",
+        "tricuspid_valve_leaflet_chord_2_5",
+        "tricuspid_valve_leaflet_chord_3_1",
+        "tricuspid_valve_leaflet_chord_3_2",
+        "tricuspid_valve_leaflet_chord_3_3",
+        "tricuspid_valve_leaflet_chord_3_4",
+        "tricuspid_valve_leaflet_chord_3_5"
+      ],
+      "leaflets": 3,
+      "units": "m",
+      "static": true
+    },
+    "aortic_valve": {
+      "c": [
+        -0.015895419120788574,
+        0.023044750690460206,
+        0.02193472385406494
+      ],
+      "n": [
+        -0.8034077882766724,
+        0.564278781414032,
+        0.19006666541099548
+      ],
+      "components": [
+        "aortic_valve_ring",
+        "aortic_valve_leaflet_1",
+        "aortic_valve_leaflet_2",
+        "aortic_valve_leaflet_3"
+      ],
+      "leaflets": 3,
+      "units": "m",
+      "static": true
+    },
+    "pulmonary_valve": {
+      "c": [
+        -0.003999317586421966,
+        0.03944142580032348,
+        0.04373861312866211
+      ],
+      "n": [
+        -0.12865391373634338,
+        0.5842777490615845,
+        -0.801291286945343
+      ],
+      "components": [
+        "pulmonary_valve_ring",
+        "pulmonary_valve_leaflet_1",
+        "pulmonary_valve_leaflet_2",
+        "pulmonary_valve_leaflet_3"
+      ],
+      "leaflets": 3,
+      "units": "m",
+      "static": true
+    }
+  },
+  "clinical_validation": false
+}
