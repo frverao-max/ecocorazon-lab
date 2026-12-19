@@ -2,9 +2,11 @@
 
 Simulador educativo de ecografía y anatomía 3D. Mueve el transductor sobre el tórax, sigue el haz y compara las estructuras atravesadas con el corte y la imagen sintética en modo B.
 
-**[Abrir el simulador](https://ecocorazon.pythonanywhere.com/)** · [Tórax](https://ecocorazon.pythonanywhere.com/#torax) · [Atlas dinámico](https://ecocorazon.pythonanywhere.com/#atlas-dinamico) · [Hígado y cava](https://ecocorazon.pythonanywhere.com/#higado) · [Práctica de la sonda](https://ecocorazon.pythonanywhere.com/#solo-sonda)
+**[Abrir EcoCorazón Lab en GitHub Pages](https://frverao-max.github.io/ecocorazon-lab/)** · [Tórax](https://frverao-max.github.io/ecocorazon-lab/#torax) · [Atlas dinámico](https://frverao-max.github.io/ecocorazon-lab/#atlas-dinamico) · [Hígado y cava](https://frverao-max.github.io/ecocorazon-lab/#higado) · [Práctica de la sonda](https://frverao-max.github.io/ecocorazon-lab/#solo-sonda)
 
-[![Escena hepatocardiaca con sus redes vasculares](Modelos%20de%20Blender/11%20-%20Laboratorio%20hepatocardiaco/Vista.png)](https://ecocorazon.pythonanywhere.com/#higado)
+[![Escena hepatocardiaca con sus redes vasculares](Modelos%20de%20Blender/11%20-%20Laboratorio%20hepatocardiaco/Vista.png)](https://frverao-max.github.io/ecocorazon-lab/#higado)
+
+La rama `gh-pages` sirve el simulador estático. El [sitio de PythonAnywhere](https://ecocorazon.pythonanywhere.com/) sigue disponible con el servidor Django.
 
 ## Primer recorrido
 
